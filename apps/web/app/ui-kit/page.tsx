@@ -1,7 +1,12 @@
 'use client';
 // Страница для просмотра компонентов UI kit.
-import { Button, Select, Tabs } from '@repo/ui';
-import { selectOptions, tabOptions } from "./mocks";
+import { Accordion, Button, Select, Tabs } from "@repo/ui";
+import {
+  accordionOptions,
+  selectOptions,
+  tabOptions,
+  triangleIcon,
+} from "./mocks";
 
 const StarIcon = () => (
   <svg width='16' height='16' viewBox='0 0 16 16' fill='currentColor' aria-hidden>
@@ -30,6 +35,14 @@ const UiKitPage = () => {
         fullWidth
         aria-label="Разделы (переключатель)"
       />
+      <Accordion options={accordionOptions} defaultValue={["description"]} />
+      <Accordion
+        options={accordionOptions}
+        size="sm"
+        chevronIcon={triangleIcon}
+        multiple
+      />
+      <Accordion options={accordionOptions} size="lg" />
       <Select
         label="Статус"
         options={selectOptions}
