@@ -1,8 +1,10 @@
 'use client';
 // Страница для просмотра компонентов UI kit.
-import { Accordion, Button, Select, Tabs } from "@repo/ui";
+import { Accordion, Button, Checkbox, Select, Tabs } from "@repo/ui";
+import { useState } from "react";
 import {
   accordionOptions,
+  checkboxOptions,
   selectOptions,
   tabOptions,
   triangleIcon,
@@ -25,6 +27,8 @@ const DeleteIcon = () => (
 );
 
 const UiKitPage = () => {
+  const [subtasks, setSubtasks] = useState<boolean | "mixed">("mixed");
+
   return (
     <main style={{ maxWidth: 480, padding: 24, display: "grid", gap: 32 }}>
       <Tabs options={tabOptions} aria-label="Разделы задачи" />
@@ -56,6 +60,18 @@ const UiKitPage = () => {
           </span>
         )}
       />
+      <div style={{ display: "grid", gap: 8 }}>
+        {/* «Частично выбрано» задаётся снаружи и снимается первым кликом. */}
+        <Checkbox
+          label="Все подзадачи"
+          indeterminate={subtasks === "mixed"}
+          checked={subtasks === true}
+          onCheckedChange={setSubtasks}
+        />
+        {checkboxOptions.map((props) => (
+          <Checkbox key={props.name} {...props} />
+        ))}
+      </div>
       <section style={{ marginTop: 10, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 5 }}>
         <Button>Принять</Button>
         <Button variant='secondary' size='s' rightIcon={<DeleteIcon />}>

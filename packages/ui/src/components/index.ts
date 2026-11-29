@@ -11,3 +11,5 @@ export type {
   AccordionOption,
   AccordionSize,
 } from "./accordion";
+export { Checkbox } from "./checkbox";
+export type { CheckboxProps, CheckboxSize } from "./checkbox";
