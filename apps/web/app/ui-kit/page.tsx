@@ -1,8 +1,12 @@
 'use client';
 // Страница для просмотра компонентов UI kit.
 import { Accordion, Button, Select, Tabs } from "@repo/ui";
-import { accordionOptions, triangleIcon } from "./accordion-mocks";
-import { selectOptions, tabOptions } from "./mocks";
+import {
+  accordionOptions,
+  selectOptions,
+  tabOptions,
+  triangleIcon,
+} from "./mocks";
 
 const StarIcon = () => (
   <svg width='16' height='16' viewBox='0 0 16 16' fill='currentColor' aria-hidden>
