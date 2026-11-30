@@ -1,11 +1,13 @@
 'use client';
 // Страница для просмотра компонентов UI kit.
-import { Accordion, Button, Select, Tabs } from "@repo/ui";
+import { Accordion, Button, RadioGroup, Select, Tabs } from "@repo/ui";
 import {
   accordionOptions,
+  priorityOptions,
   selectOptions,
   tabOptions,
   triangleIcon,
+  viewOptions,
 } from "./mocks";
 
 const StarIcon = () => (
@@ -55,6 +57,32 @@ const UiKitPage = () => {
             </span>
           </span>
         )}
+      />
+      <RadioGroup
+        label="Приоритет"
+        options={priorityOptions}
+        defaultValue="medium"
+        required
+      />
+      <RadioGroup
+        label="Вид"
+        options={viewOptions}
+        defaultValue="board"
+        orientation="horizontal"
+        size="sm"
+      />
+      <RadioGroup
+        label="Только чтение"
+        options={viewOptions}
+        defaultValue="list"
+        size="lg"
+        readOnly
+      />
+      <RadioGroup
+        aria-label="Группа без видимого заголовка, вся недоступна"
+        options={viewOptions}
+        orientation="horizontal"
+        disabled
       />
       <section style={{ marginTop: 10, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 5 }}>
         <Button>Принять</Button>

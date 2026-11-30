@@ -96,3 +96,31 @@ export const accordionOptions = [
     disabled: true,
   },
 ];
+
+// Варианты для демо RadioGroup: с пояснением и отключённый.
+export const priorityOptions = [
+  { value: "low", label: "Низкий" },
+  { value: "medium", label: "Средний", description: "Обычные задачи" },
+  {
+    value: "high",
+    label: "Высокий",
+    description: "Нужно сделать раньше остальных",
+  },
+  {
+    value: "critical",
+    label: "Критический",
+    description: "Недоступно",
+    disabled: true,
+  },
+];
+
+// Короткие варианты для горизонтальной группы. Длинная подпись проверяет
+// перенос на узком экране.
+export const viewOptions = [
+  { value: "board", label: "Доска" },
+  { value: "list", label: "Список" },
+  {
+    value: "calendar",
+    label: "Календарь с очень длинным названием, которое переносится",
+  },
+];
