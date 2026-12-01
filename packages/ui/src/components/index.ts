@@ -1,13 +1,13 @@
-export { Button } from "./button";
-export { Text } from "./text";
-export type { TextProps, TextVariant } from "./text";
-export { Select } from "./select";
-export type { SelectProps, SelectOption } from "./select";
-export { Tabs } from "./tabs";
-export type { TabsProps, TabsOption, TabsVariant, TabsSize } from "./tabs";
-export { Accordion } from "./accordion";
-export type {
-  AccordionProps,
-  AccordionOption,
-  AccordionSize,
-} from "./accordion";
+export { Button } from './button';
+export type { ButtonProps } from './button';
+export { IconButton } from './icon-button';
+export type { IconButtonProps } from './icon-button';
+export { Text } from './text';
+export type { TextProps, TextVariant } from './text';
+export { Select } from './select';
+export type { SelectProps, SelectOption } from './select';
+export { Tabs } from './tabs';
+export type { TabsProps, TabsOption, TabsVariant, TabsSize } from './tabs';
+export { Accordion } from './accordion';
+export type { AccordionProps, AccordionOption, AccordionSize } from './accordion';
+export * from './icons';
