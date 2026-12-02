@@ -1,6 +1,8 @@
 // Моковые данные для страницы /ui-kit. Нужны только для демонстрации
 // компонентов, в реальных данных приложения не используются.
 
+import type { CheckboxProps } from "@repo/ui";
+
 // Иконка-звезда для демо `renderOption` в Select: показывает, что в пункт
 // можно положить любой JSX.
 const StarIcon = () => (
@@ -95,4 +97,32 @@ export const accordionOptions = [
     content: "Недоступно",
     disabled: true,
   },
+];
+
+// Примеры для демо Checkbox без собственного состояния: разные варианты и
+// размеры. `name` уникален и используется как key.
+export const checkboxOptions: CheckboxProps[] = [
+  { name: "notify", label: "Присылать уведомления" },
+  {
+    name: "assign",
+    label: "Назначить меня исполнителем",
+    description: "Задача появится в колонке «В работе».",
+    defaultChecked: true,
+  },
+  { name: "terms", label: "Принимаю условия", required: true },
+  {
+    name: "locked",
+    label: "Только чтение",
+    readOnly: true,
+    defaultChecked: true,
+  },
+  { name: "off", label: "Недоступно", disabled: true },
+  { name: "small", label: "Маленький размер", size: "sm" },
+  {
+    name: "large",
+    label:
+      "Большой размер с длинной подписью, которая переносится на новую строку",
+    size: "lg",
+  },
+  { name: "bare", "aria-label": "Чекбокс без видимой подписи" },
 ];
