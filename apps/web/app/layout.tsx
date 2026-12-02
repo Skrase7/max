@@ -1,9 +1,9 @@
-import "./globals.css";
+import "./globals.css"
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
     <html lang="en">
@@ -11,5 +11,5 @@ export default function RootLayout({
         <div className="p-20 bg-amber-50">{children}</div>
       </body>
     </html>
-  );
+  )
 }

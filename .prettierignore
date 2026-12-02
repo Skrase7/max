@@ -2,3 +2,7 @@
 pnpm-lock.yaml
 *.tsbuildinfo
 apps/web/next-env.d.ts
+
+# Документация и конфигурация Vite.
+*.md
+vite.config.ts
