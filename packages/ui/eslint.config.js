@@ -19,4 +19,9 @@ export default defineConfig([globalIgnores(['dist']), {
   languageOptions: {
     globals: globals.browser,
   },
+  rules: {
+    'no-console': 'error',
+    eqeqeq: ['error', 'always'],
+    'no-else-return': 'error',
+  },
 }, ...storybook.configs["flat/recommended"]])

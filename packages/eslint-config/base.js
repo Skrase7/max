@@ -27,6 +27,9 @@ export const config = [
     },
     rules: {
       "turbo/no-undeclared-env-vars": "warn",
+      "no-console": "error",
+      "eqeqeq": ["error", "always"],
+      "no-else-return": "error",
     },
   },
   {
