@@ -9,13 +9,21 @@
   border: 0;
   font-family: inherit;
 
+  &:enabled:hover {
+      filter: brightness(0.96);
+    }
+
   &:disabled {
     cursor: not-allowed;
     opacity: 0.5;
   }
 
+  &:enabled {
+    cursor: pointer
+  }
+
   &:enabled:active {
-    scale: 0.99;
+    scale: 0.97;
   }
 
   &.primary {
@@ -23,7 +31,6 @@
     color: var(--background, #F6F3F6);
     &:enabled:hover {
         box-shadow: 0 0 8px color-mix(in srgb, var(--primary, #5C3B61) 20%, transparent);
-        ;
       }
   }
 
