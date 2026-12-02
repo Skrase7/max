@@ -1,3 +1,4 @@
 # Файлы, которые обновляют инструменты, а не разработчики.
 pnpm-lock.yaml
 *.tsbuildinfo
+apps/web/next-env.d.ts
