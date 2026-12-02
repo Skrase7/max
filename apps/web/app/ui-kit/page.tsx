@@ -1,13 +1,15 @@
 'use client';
 // Страница для просмотра компонентов UI kit.
-import { Accordion, Button, Checkbox, Select, Tabs } from "@repo/ui";
+import { Accordion, Button, Checkbox, RadioGroup, Select, Tabs } from "@repo/ui";
 import { useState } from "react";
 import {
   accordionOptions,
   checkboxOptions,
+  priorityOptions,
   selectOptions,
   tabOptions,
   triangleIcon,
+  viewOptions,
 } from "./mocks";
 
 const StarIcon = () => (
@@ -72,6 +74,32 @@ const UiKitPage = () => {
           <Checkbox key={props.name} {...props} />
         ))}
       </div>
+      <RadioGroup
+        label="Приоритет"
+        options={priorityOptions}
+        defaultValue="medium"
+        required
+      />
+      <RadioGroup
+        label="Вид"
+        options={viewOptions}
+        defaultValue="board"
+        orientation="horizontal"
+        size="sm"
+      />
+      <RadioGroup
+        label="Только чтение"
+        options={viewOptions}
+        defaultValue="list"
+        size="lg"
+        readOnly
+      />
+      <RadioGroup
+        aria-label="Группа без видимого заголовка, вся недоступна"
+        options={viewOptions}
+        orientation="horizontal"
+        disabled
+      />
       <section style={{ marginTop: 10, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 5 }}>
         <Button>Принять</Button>
         <Button variant='secondary' size='s' rightIcon={<DeleteIcon />}>

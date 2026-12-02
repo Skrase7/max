@@ -13,3 +13,10 @@ export type {
 } from "./accordion";
 export { Checkbox } from "./checkbox";
 export type { CheckboxProps, CheckboxSize } from "./checkbox";
+export { RadioGroup } from "./radio-group";
+export type {
+  RadioGroupProps,
+  RadioOption,
+  RadioGroupSize,
+  RadioGroupOrientation,
+} from "./radio-group";
