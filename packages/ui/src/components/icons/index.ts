@@ -28,4 +28,6 @@ export {
   ChevronDownIcon,
   ChevronRightIcon,
   StarIcon,
+  EyeIcon,
+  EyeOffIcon,
 } from './icons';
