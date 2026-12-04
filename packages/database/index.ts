@@ -1,0 +1,2 @@
+export { Prisma } from './generated/prisma/client.ts';
+export * from './generated/prisma/client.ts';

@@ -1,38 +1,21 @@
 import { Injectable } from '@nestjs/common';
 import { CreateTaskDto } from './dto/create-task.dto.js';
 import { UpdateTaskDto } from './dto/update-task.dto.js';
-import type { Task } from '@repo/types';
-import { PrismaClient } from '@repo/database';
+import { PrismaService } from '../prisma/prisma.service.js';
 import type { Task as PrismaTask } from '@repo/database';
-let tasks: Task[] = [
-  {
-    id: '1',
-    title: 'title 1',
-    description: 'description 1',
-  },
-  {
-    id: '2',
-    title: 'title 2',
-    description: 'description 2',
-  },
-  {
-    id: '3',
-    title: 'title 3',
-    description: 'description 3',
-  },
-];
 
 @Injectable()
 export class TaskService {
-  constructor(private readonly prisma: PrismaClient) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   async create(createTaskDto: CreateTaskDto) {
     return this.prisma.task.create({
       data: {
-        id: '4e7ad0ce-d84e-4f2c-9836-fa938747b7d8',
-        title: 'tt',
-        description: 'tt',
-        isDone: false,
+        title: createTaskDto.title,
+        description: createTaskDto.description,
+        isDone: createTaskDto.isDone,
+        authorId: createTaskDto.authorId,
+        assigneeId: createTaskDto.assigneeId,
       },
     });
   }
@@ -47,12 +30,22 @@ export class TaskService {
 
   async update(id: string, updateTaskDto: UpdateTaskDto) {
     return this.prisma.task.update({
-      where: { id: id },
-      data: { title: 'updateTaskDto.title' },
+      where: { id },
+      data: {
+        ...(updateTaskDto.title !== undefined ? { title: updateTaskDto.title } : {}),
+        ...(updateTaskDto.description !== undefined
+          ? { description: updateTaskDto.description }
+          : {}),
+        ...(updateTaskDto.isDone !== undefined ? { isDone: updateTaskDto.isDone } : {}),
+        ...(updateTaskDto.authorId !== undefined ? { authorId: updateTaskDto.authorId } : {}),
+        ...(updateTaskDto.assigneeId !== undefined
+          ? { assigneeId: updateTaskDto.assigneeId }
+          : {}),
+      },
     });
   }
 
   async remove(id: string) {
-    return this.prisma.task.delete({ where: { id: id } });
+    return this.prisma.task.delete({ where: { id } });
   }
 }
