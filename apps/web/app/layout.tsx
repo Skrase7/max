@@ -7,9 +7,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
-        <div className="p-20 bg-amber-50">{children}</div>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
