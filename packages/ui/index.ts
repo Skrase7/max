@@ -1,1 +1,1 @@
-export { Button } from "./src";
+export * from "./src/components";
