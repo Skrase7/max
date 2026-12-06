@@ -1,0 +1,39 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+}
+
+.wordmark,
+.navLink {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lg);
+  letter-spacing: 0.06em;
+}
+
+.wordmark span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.55rem;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+.navLink {
+  color: var(--color-primary);
+}
+
+.navLink:hover {
+  text-decoration: underline;
+}

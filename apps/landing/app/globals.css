@@ -1,0 +1,38 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font: var(--text-base) / var(--leading-normal) var(--font-sans);
+}
+
+a {
+  color: inherit;
+}
+button,
+input {
+  font: inherit;
+}
+
+:where(a, button, input):focus-visible {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 4px;
+}
+
+.shell {
+  width: min(1120px, calc(100% - 2 * var(--space-6)));
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
