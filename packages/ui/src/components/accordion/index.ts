@@ -1,6 +1,2 @@
-export { Accordion } from "./accordion";
-export type {
-  AccordionProps,
-  AccordionOption,
-  AccordionSize,
-} from "./accordion.types";
+export { Accordion } from "./accordion"
+export type { AccordionProps, AccordionOption, AccordionSize } from "./accordion.types"
