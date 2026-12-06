@@ -27,4 +27,7 @@ export type {
   RadioGroupOrientation,
 } from "./radio-group"
 
+export { Modal } from "./modal"
+export type { ModalProps } from "./modal"
+
 export * from "./icons"
