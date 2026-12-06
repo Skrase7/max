@@ -1,5 +1,11 @@
 .workspace {
+  display: flex;
   min-height: 100dvh;
   color: var(--color-primary-foreground);
   background-color: var(--color-primary);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
 }
