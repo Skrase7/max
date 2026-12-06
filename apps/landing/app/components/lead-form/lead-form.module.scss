@@ -20,24 +20,3 @@
   color: var(--color-foreground);
   font-size: var(--text-base);
 }
-
-.leadForm button:disabled {
-  opacity: 0.7;
-  cursor: wait;
-}
-
-.leadForm .formMessage {
-  margin: 0;
-}
-
-.formMessage:empty {
-  display: none;
-}
-
-.leadForm .formMessage[data-status="error"] {
-  color: var(--color-destructive);
-}
-
-.leadForm .formMessage[data-status="success"] {
-  color: var(--color-success);
-}

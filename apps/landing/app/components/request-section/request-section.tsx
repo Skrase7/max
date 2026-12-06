@@ -11,7 +11,7 @@ export function RequestSection() {
         <Text as="h2" variant="heading-2" id="request-title">
           Хотите попробовать MAX?
         </Text>
-        <Text as="p">Оставьте контакты, чтобы мы могли связаться с вами.</Text>
+        <Text as="p">Отправка заявок пока недоступна.</Text>
       </div>
       <LeadForm />
     </section>

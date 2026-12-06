@@ -1,8 +1,0 @@
-{
-  "extends": ["//"],
-  "tasks": {
-    "dev": {
-      "passThroughEnv": ["RESEND_API_KEY", "LANDING_EMAIL_FROM", "LANDING_EMAIL_TO"]
-    }
-  }
-}
