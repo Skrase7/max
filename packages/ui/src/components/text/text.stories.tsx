@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Text } from "./text";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Text } from "./text"
 
 const meta = {
   title: "UI/Text",
@@ -15,11 +15,11 @@ const meta = {
       options: ["heading-1", "heading-2", "heading-3", "paragraph", "caption"],
     },
   },
-} satisfies Meta<typeof Text>;
+} satisfies Meta<typeof Text>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 export const AllVariants: Story = {
   parameters: {
@@ -44,7 +44,7 @@ export const AllVariants: Story = {
       </Text>
     </div>
   ),
-};
+}
 
 export const Heading1: Story = {
   args: {
@@ -52,7 +52,7 @@ export const Heading1: Story = {
     as: "h1",
     children: "Пример заголовка h1",
   },
-};
+}
 
 export const Heading2: Story = {
   args: {
@@ -60,7 +60,7 @@ export const Heading2: Story = {
     as: "h2",
     children: "Пример заголовка h2",
   },
-};
+}
 
 export const Heading3: Story = {
   args: {
@@ -68,14 +68,14 @@ export const Heading3: Story = {
     as: "h3",
     children: "Пример заголовка h3",
   },
-};
+}
 
 export const Paragraph: Story = {
   args: {
     variant: "paragraph",
     children: "Пример параграфа",
   },
-};
+}
 
 export const Caption: Story = {
   args: {
@@ -83,4 +83,4 @@ export const Caption: Story = {
     as: "span",
     children: "Пример подписи",
   },
-};
+}

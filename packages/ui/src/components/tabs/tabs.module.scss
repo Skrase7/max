@@ -1,10 +1,8 @@
 // Все значения переопределяются CSS-переменными --tabs-*, SCSS править не нужно.
 // Переменные можно задавать на любом родителе или через className / listClassName /
 // tabClassName / panelClassName.
-//
 // Вид задаётся атрибутами на корне: data-variant (underline | segmented),
 // data-size (sm | md | lg), data-full-width.
-//
 // Дизайн-токены пока не подключены, поэтому запасные значения заданы здесь.
 
 .root {

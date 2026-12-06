@@ -1,1 +1,1 @@
-export type { Task } from "./src/task";
+export type { Task } from "./src/task"

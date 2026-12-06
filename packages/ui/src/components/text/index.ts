@@ -1,2 +1,2 @@
-export { Text } from "./text";
-export type { TextProps, TextVariant } from "./text.types.ts";
+export { Text } from "./text"
+export type { TextProps, TextVariant } from "./text.types.ts"

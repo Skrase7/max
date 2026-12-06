@@ -19,4 +19,11 @@ export default defineConfig([globalIgnores(['dist']), {
   languageOptions: {
     globals: globals.browser,
   },
+  rules: {
+    'no-console': 'error',
+    eqeqeq: ['error', 'always'],
+    'no-else-return': 'error',
+    // Prettier can wrap valid chained expressions across lines.
+    'no-unexpected-multiline': 'off',
+  },
 }, ...storybook.configs["flat/recommended"]])
