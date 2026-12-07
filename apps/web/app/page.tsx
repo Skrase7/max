@@ -1,19 +1,19 @@
-'use client';
+"use client"
 
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useEffect } from "react"
+import { useRouter } from "next/navigation"
 
 export default function HomePage() {
-  const router = useRouter();
+  const router = useRouter()
 
   useEffect(() => {
-    const token = localStorage.getItem('accessToken');
+    const token = localStorage.getItem("accessToken")
     if (token) {
-      router.push('/user');
+      router.push("/user")
     } else {
-      router.push('/auth');
+      router.push("/auth")
     }
-  }, [router]);
+  }, [router])
 
-  return null;
+  return null
 }

@@ -4,12 +4,20 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "lint": "pnpm run lint:code && pnpm run lint:styles",
+    "lint:code": "turbo run lint",
+    "lint:code:fix": "turbo run lint --cache=local:,remote: -- --fix",
+    "lint:styles": "stylelint --ignore-path .gitignore \"apps/**/*.{css,scss}\" \"packages/**/*.{css,scss}\"",
+    "lint:styles:fix": "pnpm run lint:styles --fix",
+    "format": "prettier --write \"{apps/web,apps/landing,packages}/**/*.{ts,tsx,css,scss,md}\" \"*.md\"",
+    "format:check": "prettier --check \"{apps/web,apps/landing,packages}/**/*.{ts,tsx,css,scss,md}\" \"*.md\"",
+    "check": "check_status=0; pnpm run lint:code || check_status=1; pnpm run lint:styles || check_status=1; pnpm run format:check || check_status=1; exit \"$check_status\"",
     "check-types": "turbo run check-types"
   },
   "devDependencies": {
     "prettier": "3.9.6",
+    "stylelint": "^18.1.0",
+    "stylelint-config-recommended-scss": "^18.0.0",
     "turbo": "^2.11.11",
     "typescript": "7.0.2"
   },

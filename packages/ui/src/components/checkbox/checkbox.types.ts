@@ -1,7 +1,7 @@
-import type { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
-import type { ComponentProps, ReactNode } from "react";
+import type { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox"
+import type { ComponentProps, ReactNode } from "react"
 
-export type CheckboxSize = "sm" | "md" | "lg";
+export type CheckboxSize = "sm" | "md" | "lg"
 
 /**
  * Остальные пропсы передаются в `Checkbox.Root` из Base UI: `style`,
@@ -21,14 +21,14 @@ export interface CheckboxProps extends Omit<
    * задано `description`: иначе пояснение станет именем поля и скринридер
    * прочитает его дважды.
    */
-  label?: ReactNode;
+  label?: ReactNode
   /** Пояснение под подписью. */
-  description?: ReactNode;
+  description?: ReactNode
   /** Размер квадратика, текста и области нажатия. По умолчанию "md". */
-  size?: CheckboxSize;
+  size?: CheckboxSize
   /** Класс обёртки. */
-  className?: string;
-  boxClassName?: string;
-  labelClassName?: string;
-  descriptionClassName?: string;
+  className?: string
+  boxClassName?: string
+  labelClassName?: string
+  descriptionClassName?: string
 }

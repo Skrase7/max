@@ -1,10 +1,10 @@
-"use client";
-import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
-import clsx from "clsx";
-import { useId } from "react";
-import { CheckIcon, MinusIcon } from "./check-icons";
-import styles from "./checkbox.module.scss";
-import type { CheckboxProps } from "./checkbox.types";
+"use client"
+import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox"
+import clsx from "clsx"
+import { useId } from "react"
+import { CheckIcon, MinusIcon } from "./check-icons"
+import styles from "./checkbox.module.scss"
+import type { CheckboxProps } from "./checkbox.types"
 
 export const Checkbox = ({
   label,
@@ -17,10 +17,10 @@ export const Checkbox = ({
   "aria-describedby": ariaDescribedBy,
   ...rootProps
 }: CheckboxProps) => {
-  const id = useId();
-  const labelId = `${id}-label`;
-  const descriptionId = `${id}-description`;
-  const describedBy = clsx(ariaDescribedBy, description && descriptionId);
+  const id = useId()
+  const labelId = `${id}-label`
+  const descriptionId = `${id}-description`
+  const describedBy = clsx(ariaDescribedBy, description && descriptionId)
 
   return (
     <div className={clsx(styles.field, className)} data-size={size}>
@@ -50,10 +50,7 @@ export const Checkbox = ({
               </span>
             ) : null}
             {description ? (
-              <span
-                id={descriptionId}
-                className={clsx(styles.description, descriptionClassName)}
-              >
+              <span id={descriptionId} className={clsx(styles.description, descriptionClassName)}>
                 {description}
               </span>
             ) : null}
@@ -61,5 +58,5 @@ export const Checkbox = ({
         ) : null}
       </label>
     </div>
-  );
-};
+  )
+}

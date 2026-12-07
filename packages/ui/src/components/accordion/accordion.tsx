@@ -1,9 +1,9 @@
-"use client";
-import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
-import clsx from "clsx";
-import styles from "./accordion.module.scss";
-import type { AccordionProps } from "./accordion.types";
-import { ChevronIcon } from "./chevron-icon";
+"use client"
+import { Accordion as BaseAccordion } from "@base-ui/react/accordion"
+import clsx from "clsx"
+import styles from "./accordion.module.scss"
+import type { AccordionProps } from "./accordion.types"
+import { ChevronIcon } from "./chevron-icon"
 
 export const Accordion = ({
   options,
@@ -28,9 +28,7 @@ export const Accordion = ({
         className={clsx(styles.item, itemClassName)}
       >
         <BaseAccordion.Header className={styles.header}>
-          <BaseAccordion.Trigger
-            className={clsx(styles.trigger, triggerClassName)}
-          >
+          <BaseAccordion.Trigger className={clsx(styles.trigger, triggerClassName)}>
             {option.icon ? (
               <span className={styles.icon} aria-hidden>
                 {option.icon}
@@ -45,11 +43,9 @@ export const Accordion = ({
           </BaseAccordion.Trigger>
         </BaseAccordion.Header>
         <BaseAccordion.Panel className={styles.panel}>
-          <div className={clsx(styles.content, panelClassName)}>
-            {option.content}
-          </div>
+          <div className={clsx(styles.content, panelClassName)}>{option.content}</div>
         </BaseAccordion.Panel>
       </BaseAccordion.Item>
     ))}
   </BaseAccordion.Root>
-);
+)
