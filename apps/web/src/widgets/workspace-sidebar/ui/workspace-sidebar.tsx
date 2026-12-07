@@ -1,9 +1,9 @@
 import { MOCK_CONVERSATIONS } from "../../../entities/direct-message";
 import { MOCK_PROJECTS } from "../../../entities/project";
 import { getWorkspaceById } from "../../../entities/workspace";
+import { SettingsIcon } from "../../../shared/ui/icon";
 import { DirectMessageList } from "./direct-message-list";
 import { ProjectList } from "./project-list";
-import { SettingsIcon } from "./workspace-sidebar-icons";
 import styles from "./workspace-sidebar.module.scss";
 
 interface WorkspaceSidebarProps {

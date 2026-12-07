@@ -7,12 +7,12 @@ import {
   MOCK_WORKSPACES,
 } from "../../../entities/workspace";
 import { Avatar } from "../../../shared/ui/avatar";
-import { Tooltip } from "../../../shared/ui/tooltip";
 import {
-  CommunicationIcon,
-  MyWorkIcon,
-  NotificationsIcon,
-} from "./icons";
+  BellIcon,
+  CheckCircleIcon,
+  MessageIcon,
+} from "../../../shared/ui/icon";
+import { Tooltip } from "../../../shared/ui/tooltip";
 import styles from "./workspace-navigation.module.scss";
 import { WorkspaceSwitcher } from "./workspace-switcher";
 
@@ -36,20 +36,20 @@ export function WorkspaceNavigation({
     {
       href: workspaceHref,
       label: "Общение",
-      icon: <CommunicationIcon />,
+      icon: <MessageIcon />,
       isActive:
         pathname !== myWorkHref && pathname !== notificationsHref,
     },
     {
       href: myWorkHref,
       label: "Моя работа",
-      icon: <MyWorkIcon />,
+      icon: <CheckCircleIcon />,
       isActive: pathname === myWorkHref,
     },
     {
       href: notificationsHref,
       label: "Уведомления",
-      icon: <NotificationsIcon />,
+      icon: <BellIcon />,
       isActive: pathname === notificationsHref,
     },
   ];
