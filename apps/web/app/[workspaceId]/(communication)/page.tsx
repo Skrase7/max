@@ -7,5 +7,5 @@ interface WorkspacePageProps {
 export default async function WorkspacePage({ params }: WorkspacePageProps) {
   const { workspaceId } = await params;
 
-  return <main>Раздел общения рабочего пространства: {workspaceId}</main>;
+  return <main>Общение в пространстве: {workspaceId}</main>;
 }

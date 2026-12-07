@@ -6,9 +6,7 @@ interface ProjectChatPageProps {
   }>;
 }
 
-export default async function ProjectChatPage({
-  params,
-}: ProjectChatPageProps) {
+export default async function ProjectChatPage({ params }: ProjectChatPageProps) {
   const { workspaceId, projectId, chatId } = await params;
 
   return (

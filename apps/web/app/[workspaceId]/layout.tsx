@@ -15,9 +15,11 @@ export default async function WorkspaceLayout({
   const { workspaceId } = await params;
 
   return (
-    <div className={styles.workspace}>
+    <div className={styles.workspace} data-theme="brand">
       <WorkspaceNavigation workspaceId={workspaceId} />
-      <div className={styles.content}>{children}</div>
+      <div className={styles.window} data-theme="dark">
+        {children}
+      </div>
     </div>
   );
 }

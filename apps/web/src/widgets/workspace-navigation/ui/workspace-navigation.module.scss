@@ -1,13 +1,12 @@
 .navigation {
-  --profile-avatar-background: #647b41;
-
   box-sizing: border-box;
   display: flex;
-  flex: 0 0 84px;
-  width: 84px;
+  gap: 20px;
+  flex: 0 0 64px;
+  width: 64px;
   flex-direction: column;
   min-height: 100dvh;
-  padding: var(--space-3) var(--space-1);
+  padding: var(--space-6) var(--space-1) var(--space-3);
   color: var(--color-foreground);
   background-color: var(--color-background);
 }
@@ -16,21 +15,96 @@
   display: grid;
   gap: var(--space-3);
   padding: 0;
-  margin: 0;
+  margin: var(--space-3) 0 0;
   list-style: none;
 }
 
-.link,
-.profile {
+.workspaceSwitcher {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.workspaceButton {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  cursor: pointer;
+  place-items: center;
+
+  &:focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+.switcherMenu {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: calc(100% + var(--space-2));
+  box-sizing: border-box;
+  width: 15rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-foreground);
+}
+
+.workspaceList {
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+}
+
+.workspaceLink,
+.createWorkspace {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-xs);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-accent);
+    outline: none;
+  }
+}
+
+.workspaceLink[data-active] {
+  font-weight: 600;
+}
+
+.menuFooter {
+  padding: var(--space-1);
+  border-top: 1px solid var(--color-border);
+}
+
+.link {
   box-sizing: border-box;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-1);
   width: 100%;
-  min-height: 64px;
-  padding: var(--space-1) 0;
+  min-height: 48px;
+  padding: var(--space-1);
   color: var(--color-foreground);
   font-size: var(--text-2xs);
   font-weight: 500;
@@ -69,23 +143,11 @@
   transform: scale(1.1);
 }
 
-.label {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.profile:hover {
-  background-color: var(--color-accent);
-}
-
 .link:focus-visible {
   outline: none;
 }
 
-.link:focus-visible .iconBox,
-.profile:focus-visible {
+.link:focus-visible .iconBox {
   outline: 3px solid var(--color-ring);
   outline-offset: 2px;
 }
@@ -98,16 +160,21 @@
   margin-top: auto;
 }
 
-.avatar {
+.profileButton {
+  display: grid;
   align-self: center;
   width: 40px;
   height: 40px;
-  color: #fff;
-  font-weight: 600;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: pointer;
-  background-color: var(--profile-avatar-background);
-  border-radius: 7px;
   place-items: center;
+
+  &:focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

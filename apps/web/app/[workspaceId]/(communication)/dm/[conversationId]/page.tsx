@@ -5,9 +5,7 @@ interface DirectMessagePageProps {
   }>;
 }
 
-export default async function DirectMessagePage({
-  params,
-}: DirectMessagePageProps) {
+export default async function DirectMessagePage({ params }: DirectMessagePageProps) {
   const { workspaceId, conversationId } = await params;
 
   return (

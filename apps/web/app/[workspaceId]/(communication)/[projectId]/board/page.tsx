@@ -5,9 +5,7 @@ interface ProjectBoardPageProps {
   }>;
 }
 
-export default async function ProjectBoardPage({
-  params,
-}: ProjectBoardPageProps) {
+export default async function ProjectBoardPage({ params }: ProjectBoardPageProps) {
   const { workspaceId, projectId } = await params;
 
   return (
