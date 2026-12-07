@@ -1,19 +1,19 @@
-import type { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
-import type { ComponentProps, ReactNode } from "react";
+import type { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group"
+import type { ComponentProps, ReactNode } from "react"
 
 export interface RadioOption {
   /** Значение варианта. `value` должны быть уникальными (используются как key). */
-  value: string;
+  value: string
   /** Подпись справа. Без ссылок и кнопок: нажатие на строку выбирает вариант. */
-  label: ReactNode;
+  label: ReactNode
   /** Пояснение под подписью. Тоже без ссылок и кнопок. */
-  description?: ReactNode;
-  disabled?: boolean;
+  description?: ReactNode
+  disabled?: boolean
 }
 
-export type RadioGroupSize = "sm" | "md" | "lg";
+export type RadioGroupSize = "sm" | "md" | "lg"
 
-export type RadioGroupOrientation = "vertical" | "horizontal";
+export type RadioGroupOrientation = "vertical" | "horizontal"
 
 /**
  * Остальные пропсы передаются в `RadioGroup` из Base UI и попадают на элемент с
@@ -32,24 +32,24 @@ export interface RadioGroupProps extends Omit<
   ComponentProps<typeof BaseRadioGroup<string>>,
   "children" | "className"
 > {
-  options: readonly RadioOption[];
+  options: readonly RadioOption[]
   /** Заголовок группы. Без него обязательно передайте `aria-label`. */
-  label?: ReactNode;
+  label?: ReactNode
   /** Размер кружка, текста и области нажатия. По умолчанию "md". */
-  size?: RadioGroupSize;
+  size?: RadioGroupSize
   /**
    * Расположение вариантов. В "horizontal" они переносятся на новую строку,
    * если не помещаются. По умолчанию "vertical".
    */
-  orientation?: RadioGroupOrientation;
+  orientation?: RadioGroupOrientation
   /** Класс обёртки. */
-  className?: string;
-  groupLabelClassName?: string;
+  className?: string
+  groupLabelClassName?: string
   /** Класс строки варианта. */
-  itemClassName?: string;
+  itemClassName?: string
   /** Класс кружка. */
-  radioClassName?: string;
+  radioClassName?: string
   /** Класс подписи варианта. */
-  labelClassName?: string;
-  descriptionClassName?: string;
+  labelClassName?: string
+  descriptionClassName?: string
 }
