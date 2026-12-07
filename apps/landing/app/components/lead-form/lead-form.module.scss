@@ -20,3 +20,9 @@
   color: var(--color-foreground);
   font-size: var(--text-base);
 }
+
+.leadForm input:disabled {
+  background: color-mix(in srgb, var(--color-input), var(--color-muted-foreground) 10%);
+  color: var(--color-muted-foreground);
+  cursor: not-allowed;
+}

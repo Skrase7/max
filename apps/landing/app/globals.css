@@ -4,6 +4,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-block-start: calc(2 * var(--space-5) + 2.5rem + 1px);
 }
 
 body {

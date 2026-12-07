@@ -8,7 +8,7 @@ export default function LandingPage() {
   return (
     <>
       <LandingHeader />
-      <main id="home">
+      <main>
         <HeroSection />
         <WorkflowSection />
         <RequestSection />
