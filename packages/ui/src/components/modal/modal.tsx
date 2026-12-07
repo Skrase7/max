@@ -1,18 +1,28 @@
 "use client"
 
 import { Dialog } from "@base-ui/react/dialog"
+import clsx from "clsx"
 
 import styles from "./modal.module.scss"
 import type { ModalProps } from "./modal.types"
 
-export function Modal({ trigger, title, description, children }: ModalProps) {
+export function Modal({
+  trigger,
+  title,
+  description,
+  children,
+  className,
+  backdropClassName,
+  open,
+  onOpenChange,
+}: ModalProps) {
   return (
-    <Dialog.Root>
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Trigger render={trigger} />
       <Dialog.Portal>
-        <Dialog.Backdrop className={styles.backdrop} />
+        <Dialog.Backdrop className={clsx(styles.backdrop, backdropClassName)} />
         <Dialog.Viewport className={styles.viewport}>
-          <Dialog.Popup className={styles.popup}>
+          <Dialog.Popup className={clsx(styles.popup, className)}>
             <div className={styles.header}>
               <Dialog.Title className={styles.title}>{title}</Dialog.Title>
               <Dialog.Close className={styles.close} aria-label="Закрыть окно">
