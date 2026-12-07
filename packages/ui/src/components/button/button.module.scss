@@ -27,27 +27,27 @@
   }
 
   &.primary {
-    background-color: var(--primary, #5c3b61);
-    color: var(--background, #f6f3f6);
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
     &:enabled:hover {
-      box-shadow: 0 0 8px color-mix(in srgb, var(--primary, #5c3b61) 20%, transparent);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--color-primary) 20%, transparent);
     }
   }
 
   &.secondary {
-    background-color: var(--surface, #ffffff);
-    border: 1px solid var(--border, #ddd7df);
-    color: var(--foreground, #1d1c1d);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-foreground);
     &:enabled:hover {
-      box-shadow: 0 0 8px color-mix(in srgb, var(--primary, #5c3b61) 20%, transparent);
+      box-shadow: 0 0 8px color-mix(in srgb, var(--color-primary) 20%, transparent);
     }
   }
 
   &.ghost {
     background-color: transparent;
-    color: var(--primary, #5c3b61);
+    color: var(--color-primary);
     &:enabled:hover {
-      background-color: var(--accent, #efe8f0);
+      background-color: var(--color-accent);
     }
   }
 
