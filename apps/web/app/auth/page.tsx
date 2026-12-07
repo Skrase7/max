@@ -1,9 +1,9 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { API_BASE } from '../../lib/api';
+import { LoginForm } from '../../features/auth';
 
 export default function AuthPage() {
   const router = useRouter();
@@ -44,59 +44,67 @@ export default function AuthPage() {
   };
 
   return (
-    <main style={{
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: 20,
-      fontFamily: 'Arial, sans-serif',
-    }}>
-      <div style={{
-        width: '100%',
-        maxWidth: 400,
-        background: '#fff',
-        padding: 32,
-        borderRadius: 14,
-        boxShadow: '0 8px 30px rgba(0,0,0,0.08)',
-        boxSizing: 'border-box',
-      }}>
-        <h2 style={{
-          margin: '0 0 8px',
-          fontSize: 26,
-          color: '#172033',
-          textAlign: 'center',
-        }}>
+    <main
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: 20,
+        fontFamily: 'Arial, sans-serif',
+      }}
+    >
+      <div
+        style={{
+          width: '100%',
+          maxWidth: 400,
+          background: '#fff',
+          padding: 32,
+          borderRadius: 14,
+          boxShadow: '0 8px 30px rgba(0,0,0,0.08)',
+          boxSizing: 'border-box',
+        }}
+      >
+        <h2
+          style={{
+            margin: '0 0 8px',
+            fontSize: 26,
+            color: '#172033',
+            textAlign: 'center',
+          }}
+        >
           Вход в аккаунт
         </h2>
 
         {error && (
-          <div style={{
-            color: '#b91c1c',
-            background: '#fee2e2',
-            border: '1px solid #fecaca',
-            padding: 12,
-            borderRadius: 8,
-            marginBottom: 16,
-            fontSize: 14,
-          }}>
+          <div
+            style={{
+              color: '#b91c1c',
+              background: '#fee2e2',
+              border: '1px solid #fecaca',
+              padding: 12,
+              borderRadius: 8,
+              marginBottom: 16,
+              fontSize: 14,
+            }}
+          >
             {error}
           </div>
         )}
 
-        <div style={{
-          background: '#f8fafc',
-          border: '1px solid #e2e8f0',
-          borderRadius: 8,
-          padding: 12,
-          marginBottom: 20,
-        }}>
-          <div style={{ fontSize: 13, color: '#475569', marginBottom: 10 }}>
-            Быстрый выбор пользователя:
-          </div>
+        <div
+          style={{
+            background: '#f8fafc',
+            border: '1px solid #e2e8f0',
+            borderRadius: 8,
+            padding: 12,
+            marginBottom: 20,
+          }}
+        >
+          <div style={{ fontSize: 13, color: '#475569', marginBottom: 10 }}>Быстрый выбор пользователя:</div>
 
           <div style={{ display: 'flex', gap: 8 }}>
             <button
-              type="button"
+              type='button'
               onClick={() => {
                 setEmail('user1@example.com');
                 setPassword('user1');
@@ -107,7 +115,7 @@ export default function AuthPage() {
             </button>
 
             <button
-              type="button"
+              type='button'
               onClick={() => {
                 setEmail('user2@example.com');
                 setPassword('user2');
@@ -119,39 +127,23 @@ export default function AuthPage() {
           </div>
         </div>
 
-        <form
-          onSubmit={handleLogin}
-          style={{ display: 'flex', flexDirection: 'column', gap: 16 }}
-        >
+        <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <label style={labelStyle}>
             Email
-            <input
-              type="email"
-              placeholder="Введите email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              style={inputStyle}
-            />
+            <input type='email' placeholder='Введите email' value={email} onChange={e => setEmail(e.target.value)} required style={inputStyle} />
           </label>
 
           <label style={labelStyle}>
             Пароль
-            <input
-              type="password"
-              placeholder="Введите пароль"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              style={inputStyle}
-            />
+            <input type='password' placeholder='Введите пароль' value={password} onChange={e => setPassword(e.target.value)} required style={inputStyle} />
           </label>
 
-          <button type="submit" style={submitButtonStyle}>
+          <button type='submit' style={submitButtonStyle}>
             Войти
           </button>
         </form>
       </div>
+      <LoginForm />
     </main>
   );
 }
