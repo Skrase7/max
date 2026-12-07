@@ -30,4 +30,7 @@ export type {
 export { Modal } from "./modal"
 export type { ModalProps } from "./modal"
 
+export { Switch } from "./switch"
+export type { SwitchProps, SwitchSize } from "./switch"
+
 export * from "./icons"
