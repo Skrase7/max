@@ -9,16 +9,11 @@ export const CheckIcon = () => (
       strokeLinejoin="round"
     />
   </svg>
-);
+)
 
 /** Минус для состояния «частично выбрано». */
 export const MinusIcon = () => (
   <svg viewBox="0 0 16 16" fill="none" aria-hidden>
-    <path
-      d="M3.5 8h9"
-      stroke="currentColor"
-      strokeWidth="2.25"
-      strokeLinecap="round"
-    />
+    <path d="M3.5 8h9" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" />
   </svg>
-);
+)

@@ -30,4 +30,4 @@ export {
   StarIcon,
   EyeIcon,
   EyeOffIcon,
-} from './icons';
+} from "./icons"

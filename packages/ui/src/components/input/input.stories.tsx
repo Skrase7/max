@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
-import { CloseIcon, SearchIcon } from "../icons";
-import { Input } from "./input";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { useState } from "react"
+import { CloseIcon, SearchIcon } from "../icons"
+import { Input } from "./input"
 
 const meta = {
   title: "UI/Input",
@@ -27,11 +27,11 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof Input>;
+} satisfies Meta<typeof Input>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 export const AllVariants: Story = {
   parameters: {
@@ -50,25 +50,13 @@ export const AllVariants: Story = {
       <Input label="Ошибка" error="Введите название задачи" />
       <Input label="Отключённое" defaultValue="Подготовить релиз" disabled />
       <Input label="Только чтение" defaultValue="MAX-42" readOnly />
-      <Input
-        label="С иконкой слева"
-        placeholder="Поиск задач"
-        startAdornment={SearchIcon}
-      />
-      <Input
-        label="С иконкой справа"
-        defaultValue="Подготовить релиз"
-        endAdornment={CloseIcon}
-      />
-      <Input
-        label="Пароль"
-        type="password"
-        defaultValue="secret-password"
-      />
+      <Input label="С иконкой слева" placeholder="Поиск задач" startAdornment={SearchIcon} />
+      <Input label="С иконкой справа" defaultValue="Подготовить релиз" endAdornment={CloseIcon} />
+      <Input label="Пароль" type="password" defaultValue="secret-password" />
       <Input aria-label="Без подписи" placeholder="Без видимой подписи" />
     </div>
   ),
-};
+}
 
 export const Sizes: Story = {
   parameters: {
@@ -78,35 +66,30 @@ export const Sizes: Story = {
     <div style={{ display: "grid", gap: "24px" }}>
       <Input size="sm" label="Маленькое" placeholder="Введите текст" />
       <Input size="md" label="Среднее" placeholder="Введите текст" />
-      <Input
-        size="lg"
-        label="Большое"
-        placeholder="Введите текст"
-        startAdornment={SearchIcon}
-      />
+      <Input size="lg" label="Большое" placeholder="Введите текст" startAdornment={SearchIcon} />
     </div>
   ),
-};
+}
 
-export const Default: Story = {};
+export const Default: Story = {}
 
 export const WithDescription: Story = {
   args: {
     description: "Название увидят все участники проекта",
   },
-};
+}
 
 export const Required: Story = {
   args: {
     required: true,
   },
-};
+}
 
 export const WithError: Story = {
   args: {
     error: "Введите название задачи",
   },
-};
+}
 
 export const WithIcon: Story = {
   args: {
@@ -115,7 +98,7 @@ export const WithIcon: Story = {
     type: "search",
     startAdornment: SearchIcon,
   },
-};
+}
 
 export const Password: Story = {
   args: {
@@ -123,10 +106,10 @@ export const Password: Story = {
     type: "password",
     placeholder: "Введите пароль",
   },
-};
+}
 
 const ControlledPassword = () => {
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState("")
 
   return (
     <div style={{ display: "grid", gap: "12px" }}>
@@ -140,15 +123,15 @@ const ControlledPassword = () => {
         Очистить снаружи
       </button>
     </div>
-  );
-};
+  )
+}
 
 export const PasswordControlled: Story = {
   parameters: {
     controls: { disable: true },
   },
   render: () => <ControlledPassword />,
-};
+}
 
 export const PasswordDisabled: Story = {
   args: {
@@ -157,18 +140,18 @@ export const PasswordDisabled: Story = {
     defaultValue: "secret-password",
     disabled: true,
   },
-};
+}
 
 export const Disabled: Story = {
   args: {
     defaultValue: "Подготовить релиз",
     disabled: true,
   },
-};
+}
 
 export const ReadOnly: Story = {
   args: {
     defaultValue: "MAX-42",
     readOnly: true,
   },
-};
+}

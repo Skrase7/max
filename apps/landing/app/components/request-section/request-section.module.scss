@@ -1,0 +1,28 @@
+.request {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  align-items: start;
+  padding: clamp(1.35rem, 5vw, 3.5rem);
+  border-radius: 1.4rem;
+  background: var(--color-accent);
+  scroll-margin-top: var(--space-6);
+}
+
+.request > div > p {
+  margin-block: 1em;
+  color: var(--color-muted-foreground);
+}
+
+.request h2 {
+  font-size: clamp(1.7rem, 3vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.13;
+}
+
+@media (width <= 760px) {
+  .request {
+    grid-template-columns: 1fr;
+  }
+}

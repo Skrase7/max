@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Checkbox } from "./checkbox";
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { Checkbox } from "./checkbox"
 
 const meta = {
   title: "UI/Checkbox",
@@ -16,11 +16,11 @@ const meta = {
       options: ["sm", "md", "lg"],
     },
   },
-} satisfies Meta<typeof Checkbox>;
+} satisfies Meta<typeof Checkbox>
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>
 
 export const AllVariants: Story = {
   parameters: {
@@ -42,7 +42,7 @@ export const AllVariants: Story = {
       <Checkbox aria-label="Без подписи" />
     </div>
   ),
-};
+}
 
 export const Sizes: Story = {
   parameters: {
@@ -55,30 +55,30 @@ export const Sizes: Story = {
       <Checkbox size="lg" label="Большой" defaultChecked />
     </div>
   ),
-};
+}
 
-export const Default: Story = {};
+export const Default: Story = {}
 
 export const Checked: Story = {
   args: {
     defaultChecked: true,
   },
-};
+}
 
 export const Indeterminate: Story = {
   args: {
     indeterminate: true,
   },
-};
+}
 
 export const WithDescription: Story = {
   args: {
     description: "Письма приходят не чаще раза в неделю",
   },
-};
+}
 
 export const Disabled: Story = {
   args: {
     disabled: true,
   },
-};
+}
