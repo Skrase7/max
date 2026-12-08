@@ -94,6 +94,28 @@
   }
 }
 
+.passwordField {
+  position: relative;
+
+  .input {
+    padding-inline-end: calc(var(--space-10) + var(--space-3));
+  }
+}
+
+.passwordField .revealPassword {
+  position: absolute;
+  inset-inline-end: var(--space-1);
+  top: 50%;
+  transform: translateY(-50%);
+  touch-action: none;
+  user-select: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
 .error {
   margin: 0;
   color: var(--color-destructive);

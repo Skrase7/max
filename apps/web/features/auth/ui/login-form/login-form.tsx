@@ -1,15 +1,29 @@
 "use client"
 
 import { type SubmitHandler, useForm } from "react-hook-form"
-import { useId } from "react"
+import { useEffect, useId, useState } from "react"
 
-import { schema, type FormFields } from "./login-form.types"
-import { Button } from "@repo/ui"
+import { type LoginResponse, schema, type FormFields } from "./login-form.types"
+import { Button, IconButton } from "@repo/ui"
 import { zodResolver } from "@hookform/resolvers/zod"
 import styles from "./login-form.module.scss"
+import { useRouter } from "next/navigation"
+import { API_BASE } from "../../../../lib/api"
 
 export const LoginForm = () => {
   const formId = useId()
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false)
+
+  useEffect(() => {
+    const hidePassword = () => setIsPasswordVisible(false)
+    window.addEventListener("blur", hidePassword)
+    document.addEventListener("visibilitychange", hidePassword)
+
+    return () => {
+      window.removeEventListener("blur", hidePassword)
+      document.removeEventListener("visibilitychange", hidePassword)
+    }
+  }, [])
   const {
     register,
     handleSubmit,
@@ -17,15 +31,40 @@ export const LoginForm = () => {
     formState: { errors, isSubmitting },
   } = useForm<FormFields>({ resolver: zodResolver(schema) })
 
-  const onSubmit: SubmitHandler<FormFields> = async (data) => {
+  const router = useRouter()
+
+  const onSubmit: SubmitHandler<FormFields> = async (values) => {
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000))
-      console.log(data)
-      throw new Error("server offline")
+      const response = await fetch(`${API_BASE}/auth/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: values.email,
+          pass: values.password,
+        }),
+      })
+
+      if (!response.ok) {
+        setError("root", {
+          type: "server",
+          message:
+            response.status === 401
+              ? "Invalid email or password"
+              : "Unable to sign in. Please try again.",
+        })
+        return
+      }
+
+      const data: LoginResponse = await response.json()
+
+      localStorage.setItem("accessToken", data.result.accessToken)
+      router.replace("/user")
     } catch {
       setError("root", {
         type: "server",
-        message: "Unable to sign in. Please try again.",
+        message: "Unable to complete sign-in. Please try again.",
       })
     }
   }
@@ -47,7 +86,7 @@ export const LoginForm = () => {
 
       <div className={styles.field}>
         <label className={styles.label} htmlFor={`${formId}-email`}>
-          Email
+          Электронная почта
         </label>
         <input
           {...register("email")}
@@ -69,19 +108,63 @@ export const LoginForm = () => {
 
       <div className={styles.field}>
         <label className={styles.label} htmlFor={`${formId}-password`}>
-          Password
+          Пароль
         </label>
-        <input
-          {...register("password")}
-          className={styles.input}
-          id={`${formId}-password`}
-          type="password"
-          placeholder="Enter your password"
-          autoComplete="current-password"
-          required
-          aria-invalid={Boolean(errors.password)}
-          aria-describedby={errors.password ? `${formId}-password-error` : undefined}
-        />
+        <div className={styles.passwordField}>
+          <input
+            {...register("password")}
+            className={styles.input}
+            id={`${formId}-password`}
+            type={isPasswordVisible ? "text" : "password"}
+            placeholder="Enter your password"
+            autoComplete="current-password"
+            required
+            aria-invalid={Boolean(errors.password)}
+            aria-describedby={errors.password ? `${formId}-password-error` : undefined}
+          />
+          <IconButton
+            className={styles.revealPassword}
+            type="button"
+            variant="ghost"
+            aria-label="Hold to show password"
+            aria-controls={`${formId}-password`}
+            title="Hold to show password"
+            onPointerDown={(event) => {
+              if (event.button !== 0 || !event.isPrimary) return
+              event.currentTarget.setPointerCapture(event.pointerId)
+              setIsPasswordVisible(true)
+            }}
+            onPointerUp={() => setIsPasswordVisible(false)}
+            onPointerCancel={() => setIsPasswordVisible(false)}
+            onLostPointerCapture={() => setIsPasswordVisible(false)}
+            onBlur={() => setIsPasswordVisible(false)}
+            onContextMenu={(event) => event.preventDefault()}
+            onKeyDown={(event) => {
+              if (event.key === " " || event.key === "Enter") {
+                event.preventDefault()
+                if (!event.repeat) setIsPasswordVisible(true)
+              }
+            }}
+            onKeyUp={(event) => {
+              if (event.key === " " || event.key === "Enter") {
+                event.preventDefault()
+                setIsPasswordVisible(false)
+              }
+            }}
+            icon={
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                aria-hidden="true"
+              >
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            }
+          />
+        </div>
         {errors.password && (
           <p id={`${formId}-password-error`} className={styles.error} role="alert">
             {errors.password.message}
@@ -95,7 +178,7 @@ export const LoginForm = () => {
         </div>
       )}
       <Button className={styles.submit} disabled={isSubmitting} type="submit" size="l">
-        {isSubmitting ? "Signing in..." : "Sign in"}
+        {isSubmitting ? "Вход..." : "Войти"}
       </Button>
     </form>
   )
