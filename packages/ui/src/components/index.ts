@@ -19,6 +19,9 @@ export type { AccordionProps, AccordionOption, AccordionSize } from "./accordion
 export { Checkbox } from "./checkbox"
 export type { CheckboxProps, CheckboxSize } from "./checkbox"
 
+export { Input } from "./input"
+export type { InputProps, InputSize } from "./input"
+
 export { RadioGroup } from "./radio-group"
 export type {
   RadioGroupProps,
@@ -29,5 +32,11 @@ export type {
 
 export { Modal } from "./modal"
 export type { ModalProps } from "./modal"
+
+export { Switch } from "./switch"
+export type { SwitchProps, SwitchSize } from "./switch"
+
+export { Popover } from "./popover"
+export type { PopoverProps, PopoverSide, PopoverAlign } from "./popover"
 
 export * from "./icons"
