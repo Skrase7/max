@@ -27,6 +27,12 @@ export type {
   RadioGroupOrientation,
 } from "./radio-group"
 
+export { Modal } from "./modal"
+export type { ModalProps } from "./modal"
+
+export { Switch } from "./switch"
+export type { SwitchProps, SwitchSize } from "./switch"
+
 export { Popover } from "./popover"
 export type { PopoverProps, PopoverSide, PopoverAlign } from "./popover"
 
