@@ -1,0 +1,48 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../generated/prisma"
+  importFileExtension = "ts"
+}
+datasource db {
+  provider = "postgresql"
+   
+}
+
+model Role {
+  id    String @id @default(uuid(4)) @db.Uuid
+  name  String @unique
+  users User[]
+
+  @@map("roles")
+}
+
+model User {
+  id            String    @id @default(uuid(4)) @db.Uuid
+  name          String
+  login         String    @unique
+  password      String
+  birthdate     DateTime? @db.Date
+  roleId        String    @db.Uuid
+  role          Role      @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  authoredTasks Task[]    @relation("TaskAuthor")
+  assignedTasks Task[]    @relation("TaskAssignee")
+
+  @@index([roleId])
+  @@map("users")
+}
+
+model Task {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  title       String
+  description String?
+  isDone      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  authorId    String?  @db.Uuid
+  author      User?    @relation("TaskAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+  assigneeId  String?  @db.Uuid
+  assignee    User?    @relation("TaskAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+
+  @@index([authorId])
+  @@index([assigneeId])
+}
