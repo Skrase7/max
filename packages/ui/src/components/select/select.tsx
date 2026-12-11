@@ -1,47 +1,9 @@
-"use client";
-import { Select as BaseSelect } from "@base-ui/react/select";
-import clsx from "clsx";
-import { useId, type ComponentProps, type ReactNode } from "react";
-import styles from "./select.module.scss";
-
-export interface SelectOption {
-  /** Значение — только строка. `value` должны быть уникальными (используются как key). */
-  value: string;
-  label: string;
-  disabled?: boolean;
-}
-
-/**
- * Поддерживается только одиночный выбор (`multiple` не принимается).
- */
-export interface SelectProps<
-  T extends SelectOption = SelectOption,
-> extends Omit<
-  ComponentProps<typeof BaseSelect.Root<string>>,
-  "items" | "children" | "multiple"
-> {
-  /** Пункты. Можно добавлять любые свои поля, они попадут в `renderOption`. */
-  options: readonly T[];
-  /**
-   * Свой вид пункта. По умолчанию выводится `option.label`.
-   * Функцию можно передать только из клиентского компонента ("use client"),
-   * из серверного компонента Next.js она не пройдёт.
-   */
-  renderOption?: (option: T) => ReactNode;
-  /** Видимая подпись над полем. */
-  label?: string;
-  /**
-   * Невидимое имя поля для скринридера. Передавайте, если `label` не задан.
-   */
-  "aria-label"?: string;
-  placeholder?: string;
-  error?: string;
-  /** Класс обёртки. */
-  className?: string;
-  triggerClassName?: string;
-  popupClassName?: string;
-  itemClassName?: string;
-}
+"use client"
+import { Select as BaseSelect } from "@base-ui/react/select"
+import clsx from "clsx"
+import { useId } from "react"
+import styles from "./select.module.scss"
+import type { SelectOption, SelectProps } from "./select.types"
 
 const ChevronIcon = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
@@ -53,7 +15,7 @@ const ChevronIcon = () => (
       strokeLinejoin="round"
     />
   </svg>
-);
+)
 
 const CheckIcon = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
@@ -65,7 +27,7 @@ const CheckIcon = () => (
       strokeLinejoin="round"
     />
   </svg>
-);
+)
 
 export const Select = <T extends SelectOption = SelectOption>({
   options,
@@ -80,24 +42,19 @@ export const Select = <T extends SelectOption = SelectOption>({
   itemClassName,
   ...rootProps
 }: SelectProps<T>) => {
-  const errorId = useId();
+  const errorId = useId()
 
   return (
     <div className={clsx(styles.field, className)}>
       <BaseSelect.Root items={options} {...rootProps}>
-        {label && (
-          <BaseSelect.Label className={styles.label}>{label}</BaseSelect.Label>
-        )}
+        {label && <BaseSelect.Label className={styles.label}>{label}</BaseSelect.Label>}
         <BaseSelect.Trigger
           className={clsx(styles.trigger, triggerClassName)}
           aria-label={label ? undefined : ariaLabel}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
         >
-          <BaseSelect.Value
-            className={styles.value}
-            placeholder={placeholder}
-          />
+          <BaseSelect.Value className={styles.value} placeholder={placeholder} />
           <BaseSelect.Icon className={styles.icon}>
             <ChevronIcon />
           </BaseSelect.Icon>
@@ -136,5 +93,5 @@ export const Select = <T extends SelectOption = SelectOption>({
         </p>
       )}
     </div>
-  );
-};
+  )
+}

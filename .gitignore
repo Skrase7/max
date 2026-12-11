@@ -22,6 +22,7 @@ coverage
 .vercel
 
 # Build Outputs
+/apps/landing/next-env.d.ts
 .next/
 out/
 build
@@ -36,3 +37,13 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
+
+# Local IDE settings
+.idea/
+
+*storybook.log
+storybook-static
+
+# Local agent instructions
+AGENTS.override.md
+CLAUDE.local.md

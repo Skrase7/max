@@ -1,0 +1,158 @@
+// Все значения переопределяются CSS-переменными --radio-*, SCSS править не
+// нужно. Значения по умолчанию берутся из дизайн-токенов (styles/tokens.css).
+
+.field {
+  // Размер md. Переменные --radio-* имеют приоритет над размером.
+  --_radio-size: 20px;
+  --_target: 44px;
+  --_font-size: var(--text-base);
+  --_description-font-size: var(--text-sm);
+  --_gap: var(--space-3);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-family: var(--radio-font-family, var(--font-sans));
+
+  &[data-size="sm"] {
+    --_radio-size: 16px;
+    --_target: 36px;
+    --_font-size: var(--text-sm);
+    --_description-font-size: var(--text-xs);
+    --_gap: var(--space-2);
+  }
+
+  &[data-size="lg"] {
+    --_radio-size: 24px;
+    --_target: 52px;
+    --_font-size: var(--text-lg);
+    --_description-font-size: var(--text-base);
+  }
+}
+
+.groupLabel {
+  color: var(--radio-group-label-color, var(--color-foreground));
+  font-size: var(--radio-font-size, var(--_font-size));
+  font-weight: var(--radio-group-label-font-weight, 600);
+  line-height: var(--leading-normal);
+  overflow-wrap: break-word;
+}
+
+// Заголовок гаснет вместе с вариантами, когда отключена вся группа.
+.field:has(> .options[data-disabled]) > .groupLabel {
+  opacity: 0.5;
+}
+
+.required {
+  margin-inline-start: 0.25em;
+  color: var(--radio-required-color, var(--color-destructive));
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: var(--radio-row-gap, 0);
+
+  &[data-orientation="horizontal"] {
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: var(--radio-column-gap, var(--space-6));
+  }
+}
+
+// Вся строка — область нажатия: клик по тексту тоже выбирает вариант.
+.row {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--radio-gap, var(--_gap));
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: var(--_target);
+  min-height: var(--_target);
+  font-size: var(--radio-font-size, var(--_font-size));
+  line-height: var(--leading-normal);
+  // Одна строка текста оказывается по центру области нажатия. Минимум нужен
+  // при крупном шрифте: иначе отступ пропадает и варианты слипаются.
+  padding-block: max(var(--space-1), calc((var(--_target) - 1lh) / 2));
+  cursor: pointer;
+
+  &:has([data-readonly]) {
+    cursor: default;
+  }
+
+  &:has([data-disabled]) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.radio {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--radio-size, var(--_radio-size));
+  height: var(--radio-size, var(--_radio-size));
+  // Кружок по центру первой строки подписи.
+  margin-block-start: calc((1lh - var(--radio-size, var(--_radio-size))) / 2);
+  // Граница не --color-border: ей не хватает контраста 3:1 (WCAG 1.4.11).
+  border: 2px solid var(--radio-border-color, var(--color-muted-foreground));
+  border-radius: 50%;
+  background: var(--radio-bg, var(--color-input));
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+
+  &[data-checked] {
+    border-color: var(--radio-checked-bg, var(--color-primary));
+    background: var(--radio-checked-bg, var(--color-primary));
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--radio-focus-color, var(--color-ring));
+    outline-offset: 2px;
+  }
+}
+
+.row:hover .radio:not([data-checked], [data-disabled], [data-readonly]) {
+  border-color: var(--radio-hover-border-color, var(--color-primary));
+}
+
+// Точка нарисована границей, а не фоном: так она остаётся видна в режиме
+// высокой контрастности, где фоны заменяются системными.
+.dot {
+  border: calc(var(--radio-size, var(--_radio-size)) * 0.2) solid
+    var(--radio-dot-color, var(--color-primary-foreground));
+  border-radius: 50%;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  // Именно break-word: anywhere разрешает сжать колонку рядом с длинным
+  // текстом до одной буквы. Поэтому в grid и flex-строке длинная строка без
+  // пробелов (например, ссылка) может вылезти за край. Это ограничивает тот,
+  // кто размещает группу, через className: min-width: 0, а если элементы
+  // прижаты к краю (justify-items / align-items: flex-start), то ещё и
+  // max-width: 100%.
+  overflow-wrap: break-word;
+}
+
+.label {
+  color: var(--radio-color, var(--color-foreground));
+  font-weight: var(--radio-font-weight, 400);
+}
+
+.description {
+  color: var(--radio-description-color, var(--color-muted-foreground));
+  font-size: var(--radio-description-font-size, var(--_description-font-size));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radio {
+    transition: none;
+  }
+}

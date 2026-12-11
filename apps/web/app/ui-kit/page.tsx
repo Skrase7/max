@@ -1,37 +1,48 @@
-"use client";
+"use client"
 // Страница для просмотра компонентов UI kit.
-import { Select } from "@repo/ui";
+import {
+  Accordion,
+  AddIcon,
+  Button,
+  Checkbox,
+  DeleteIcon,
+  IconButton,
+  RadioGroup,
+  SearchIcon,
+  Select,
+  StarIcon,
+  Tabs,
+} from "@repo/ui"
+import { useState } from "react"
+import {
+  accordionOptions,
+  checkboxOptions,
+  priorityOptions,
+  selectOptions,
+  tabOptions,
+  triangleIcon,
+  viewOptions,
+} from "./mocks"
 
-const StarIcon = () => (
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 16 16"
-    fill="currentColor"
-    aria-hidden
-  >
-    <path d="M8 1.5l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2 .7-4.3-3.1-3 4.3-.6L8 1.5z" />
-  </svg>
-);
+const UiKitPage = () => {
+  const [subtasks, setSubtasks] = useState<boolean | "mixed">("mixed")
 
-const options = [
-  {
-    value: "todo",
-    label: "К выполнению",
-    hint: "Новые задачи",
-    icon: <StarIcon />,
-  },
-  { value: "progress", label: "В работе", hint: "Кто-то уже делает" },
-  { value: "review", label: "На ревью", hint: "Недоступно", disabled: true },
-  { value: "done", label: "Готово", hint: "Закрыто" },
-];
-
-export default function UiKitPage() {
   return (
-    <main style={{ maxWidth: 360, padding: 24 }}>
+    <main style={{ maxWidth: 480, padding: 24, display: "grid", gap: 32 }}>
+      <Tabs options={tabOptions} aria-label="Разделы задачи" />
+      <Tabs
+        options={tabOptions}
+        variant="segmented"
+        size="sm"
+        fullWidth
+        aria-label="Разделы (переключатель)"
+      />
+      <Accordion options={accordionOptions} defaultValue={["description"]} />
+      <Accordion options={accordionOptions} size="sm" chevronIcon={triangleIcon} multiple />
+      <Accordion options={accordionOptions} size="lg" />
       <Select
         label="Статус"
-        options={options}
+        options={selectOptions}
         renderOption={(o) => (
           <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
             {o.icon}
@@ -42,6 +53,62 @@ export default function UiKitPage() {
           </span>
         )}
       />
+      <div style={{ display: "grid", gap: 8 }}>
+        {/* «Частично выбрано» задаётся снаружи и снимается первым кликом. */}
+        <Checkbox
+          label="Все подзадачи"
+          indeterminate={subtasks === "mixed"}
+          checked={subtasks === true}
+          onCheckedChange={setSubtasks}
+        />
+        {checkboxOptions.map((props) => (
+          <Checkbox key={props.name} {...props} />
+        ))}
+      </div>
+      <RadioGroup label="Приоритет" options={priorityOptions} defaultValue="medium" required />
+      <RadioGroup
+        label="Вид"
+        options={viewOptions}
+        defaultValue="board"
+        orientation="horizontal"
+        size="sm"
+      />
+      <RadioGroup
+        label="Только чтение"
+        options={viewOptions}
+        defaultValue="list"
+        size="lg"
+        readOnly
+      />
+      <RadioGroup
+        aria-label="Группа без видимого заголовка, вся недоступна"
+        options={viewOptions}
+        orientation="horizontal"
+        disabled
+      />
+      <section
+        style={{
+          marginTop: 10,
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          gap: 5,
+        }}
+      >
+        <Button>Принять</Button>
+        <Button variant="secondary" size="s" rightIcon={DeleteIcon}>
+          Удалитьььььььььььььььььььььььььь
+        </Button>
+        <Button variant="ghost" size="l" leftIcon={StarIcon} rightIcon={StarIcon}>
+          Избранное
+        </Button>
+        <IconButton icon={DeleteIcon} aria-label="delete" />
+        <IconButton variant="secondary" size="s" icon={StarIcon} aria-label="favorite" />
+        <IconButton variant="ghost" size="l" icon={SearchIcon} aria-label="search" />
+        <IconButton icon={AddIcon} aria-label="add" disabled />
+      </section>
     </main>
-  );
+  )
 }
+
+export default UiKitPage
