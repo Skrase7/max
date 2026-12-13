@@ -3,19 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import type { Project } from "../../../entities/project";
 import {
   BoardIcon,
   ChevronRightIcon,
   PlusIcon,
 } from "../../../shared/ui/icon";
+import type { ProjectListItemProps } from "./project-list-item.types";
 import styles from "./workspace-sidebar.module.scss";
-
-interface ProjectListItemProps {
-  workspaceId: string;
-  project: Project;
-  defaultOpen?: boolean;
-}
 
 export function ProjectListItem({
   workspaceId,

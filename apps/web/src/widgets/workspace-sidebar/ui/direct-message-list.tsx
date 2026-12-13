@@ -2,14 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { Conversation } from "../../../entities/direct-message";
 import { Avatar } from "../../../shared/ui/avatar";
+import type { DirectMessageListProps } from "./direct-message-list.types";
 import styles from "./workspace-sidebar.module.scss";
-
-interface DirectMessageListProps {
-  workspaceId: string;
-  conversations: readonly Conversation[];
-}
 
 export function DirectMessageList({
   workspaceId,

@@ -2,16 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { Workspace } from "../../../entities/workspace";
 import { Avatar } from "../../../shared/ui/avatar";
 import styles from "./workspace-navigation.module.scss";
+import type { WorkspaceSwitcherProps } from "./workspace-switcher.types";
 
 // временное решение, потом можно будет заменить на ui элемент
-
-interface WorkspaceSwitcherProps {
-  currentWorkspace: Workspace;
-  workspaces: readonly Workspace[];
-}
 
 export function WorkspaceSwitcher({
   currentWorkspace,

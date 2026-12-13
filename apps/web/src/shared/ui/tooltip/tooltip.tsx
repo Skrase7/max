@@ -1,10 +1,5 @@
-import type { ReactNode } from "react";
 import styles from "./tooltip.module.scss";
-
-interface TooltipProps {
-  children: ReactNode;
-  content: ReactNode;
-}
+import type { TooltipProps } from "./tooltip.types";
 
 export function Tooltip({ children, content }: TooltipProps) {
   return (

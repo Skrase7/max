@@ -14,11 +14,8 @@ import {
 } from "../../../shared/ui/icon";
 import { Tooltip } from "../../../shared/ui/tooltip";
 import styles from "./workspace-navigation.module.scss";
+import type { WorkspaceNavigationProps } from "./workspace-navigation.types";
 import { WorkspaceSwitcher } from "./workspace-switcher";
-
-interface WorkspaceNavigationProps {
-  workspaceId: string;
-}
 
 export function WorkspaceNavigation({
   workspaceId,

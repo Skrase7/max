@@ -1,11 +1,6 @@
-import type { Project } from "../../../entities/project";
 import { ProjectListItem } from "./project-list-item";
+import type { ProjectListProps } from "./project-list.types";
 import styles from "./workspace-sidebar.module.scss";
-
-interface ProjectListProps {
-  workspaceId: string;
-  projects: readonly Project[];
-}
 
 export function ProjectList({ workspaceId, projects }: ProjectListProps) {
   return (

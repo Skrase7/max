@@ -1,13 +1,6 @@
 import Image from "next/image";
+import type { AvatarProps } from "./avatar.types";
 import styles from "./avatar.module.scss";
-
-export interface AvatarProps {
-  name: string;
-  src?: string | null;
-  size?: "sm" | "md";
-  shape?: "circle" | "rounded";
-  variant?: "default" | "workspace" | "profile";
-}
 
 const AVATAR_DIMENSIONS = {
   sm: 20,

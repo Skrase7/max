@@ -5,10 +5,7 @@ import { SettingsIcon } from "../../../shared/ui/icon";
 import { DirectMessageList } from "./direct-message-list";
 import { ProjectList } from "./project-list";
 import styles from "./workspace-sidebar.module.scss";
-
-interface WorkspaceSidebarProps {
-  workspaceId: string;
-}
+import type { WorkspaceSidebarProps } from "./workspace-sidebar.types";
 
 export function WorkspaceSidebar({ workspaceId }: WorkspaceSidebarProps) {
   const workspace = getWorkspaceById(workspaceId);
