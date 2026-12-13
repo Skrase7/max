@@ -1,0 +1,191 @@
+// Все значения переопределяются CSS-переменными --switch-*, SCSS править не
+// нужно. Значения по умолчанию берутся из дизайн-токенов (styles/tokens.css).
+
+.field {
+  // Размер md. Переменные --switch-* имеют приоритет над размером.
+  --_width: 36px;
+  --_height: 20px;
+  --_target: 44px;
+  --_font-size: var(--text-base);
+  --_description-font-size: var(--text-sm);
+  --_gap: var(--space-3);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--switch-font-family, var(--font-sans));
+
+  &[data-size="sm"] {
+    --_width: 28px;
+    --_height: 16px;
+    --_target: 36px;
+    --_font-size: var(--text-sm);
+    --_description-font-size: var(--text-xs);
+    --_gap: var(--space-2);
+  }
+
+  &[data-size="lg"] {
+    --_width: 44px;
+    --_height: 24px;
+    --_target: 52px;
+    --_font-size: var(--text-lg);
+    --_description-font-size: var(--text-base);
+  }
+}
+
+// Вся строка — область нажатия: клик по тексту тоже переключает.
+.row {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--switch-gap, var(--_gap));
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: var(--_target);
+  min-height: var(--_target);
+  font-size: var(--switch-font-size, var(--_font-size));
+  line-height: var(--leading-normal);
+  // Одна строка текста оказывается по центру области нажатия.
+  padding-block: calc((var(--_target) - 1lh) / 2);
+  cursor: pointer;
+
+  &:has([data-readonly]) {
+    cursor: default;
+  }
+
+  &:has([data-disabled]) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.track {
+  --_w: var(--switch-width, var(--_width));
+  --_h: var(--switch-height, var(--_height));
+
+  display: flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  width: var(--_w);
+  height: var(--_h);
+  // Дорожка по центру первой строки подписи.
+  margin-block-start: calc((1lh - var(--_h)) / 2);
+  // Отступ 2px и граница 2px вокруг бегунка.
+  padding-inline: 2px;
+  // Граница не --color-border: ей не хватает контраста 3:1 (WCAG 1.4.11).
+  border: 2px solid var(--switch-border-color, var(--color-muted-foreground));
+  border-radius: var(--_h);
+  background: var(--switch-bg, var(--color-input));
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &[data-checked] {
+    border-color: var(--switch-checked-bg, var(--color-primary));
+    background: var(--switch-checked-bg, var(--color-primary));
+  }
+
+  // «Только чтение» во включённом виде нейтральное: на тачскрине курсора нет.
+  &[data-readonly][data-checked] {
+    border-color: var(--switch-readonly-bg, var(--color-muted-foreground));
+    background: var(--switch-readonly-bg, var(--color-muted-foreground));
+  }
+
+  // Второй селектор нужен, чтобы ошибку не перебивало «только чтение».
+  &[aria-invalid="true"],
+  &[data-readonly][aria-invalid="true"] {
+    border-color: var(--switch-invalid-color, var(--color-destructive));
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--switch-focus-color, var(--color-ring));
+    outline-offset: 2px;
+  }
+}
+
+// Ореол виден в обоих положениях и во всех темах.
+.row:hover .track:not([data-disabled], [data-readonly]) {
+  box-shadow: 0 0 0 4px
+    var(--switch-hover-ring-color, color-mix(in srgb, var(--color-primary) 20%, transparent));
+}
+
+.row:hover .track:not([data-checked], [data-disabled], [data-readonly], [aria-invalid="true"]) {
+  border-color: var(--switch-hover-border-color, var(--color-primary));
+}
+
+.thumb {
+  flex: none;
+  width: calc(var(--_h) - 8px);
+  height: calc(var(--_h) - 8px);
+  border-radius: 50%;
+  background: var(--switch-thumb-color, var(--color-muted-foreground));
+  transition:
+    translate 0.15s ease,
+    background-color 0.15s ease;
+
+  &[data-checked] {
+    // Путь бегунка: ширина дорожки минус её высота.
+    translate: calc(var(--_w) - var(--_h));
+    background: var(--switch-checked-thumb-color, var(--color-primary-foreground));
+
+    &:dir(rtl) {
+      translate: calc(var(--_h) - var(--_w));
+    }
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  // Именно break-word, а не anywhere: иначе колонка рядом с длинным текстом
+  // может сжаться до одной буквы. Поэтому в grid и flex-строке длинная строка
+  // без пробелов (например, ссылка) может вылезти за край. Это ограничивает
+  // тот, кто размещает переключатель, через className: min-width: 0, а если
+  // элементы прижаты к краю (justify-items / align-items: flex-start), то ещё и
+  // max-width: 100%.
+  overflow-wrap: break-word;
+}
+
+.label {
+  color: var(--switch-color, var(--color-foreground));
+  font-weight: var(--switch-font-weight, 400);
+}
+
+.required {
+  margin-inline-start: 0.25em;
+  color: var(--switch-required-color, var(--color-destructive));
+}
+
+.description {
+  color: var(--switch-description-color, var(--color-muted-foreground));
+  font-size: var(--switch-description-font-size, var(--_description-font-size));
+}
+
+// В режиме высокой контрастности фоны заменяются системными, и без этих
+// правил бегунок пропадает.
+@media (forced-colors: active) {
+  .thumb {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .track[data-checked],
+  .track[data-readonly][data-checked] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+  }
+
+  .thumb[data-checked] {
+    background: HighlightText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .thumb {
+    transition: none;
+  }
+}

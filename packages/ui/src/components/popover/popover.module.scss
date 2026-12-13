@@ -1,0 +1,140 @@
+// Все значения переопределяются CSS-переменными --popover-*, SCSS править не
+// нужно. Значения по умолчанию берутся из дизайн-токенов (styles/tokens.css).
+// Окно выводится порталом в body, поэтому переменные задавайте на :root / body
+// или через className. Исключение — --popover-z-index: только на :root / body.
+
+.positioner {
+  z-index: var(--popover-z-index, 1000);
+  outline: none;
+}
+
+.popup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(var(--popover-width, 20rem), var(--available-width));
+  max-height: var(--available-height);
+  border: 1px solid var(--popover-border-color, var(--color-border));
+  border-radius: var(--popover-radius, var(--radius-md));
+  background: var(--popover-bg, var(--color-surface));
+  color: var(--popover-color, var(--color-foreground));
+  box-shadow: var(--popover-shadow, 0 8px 24px rgb(0 0 0 / 12%));
+  font-family: var(--popover-font-family, var(--font-sans));
+  font-size: var(--popover-font-size, var(--text-sm));
+  line-height: var(--leading-normal);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 0.12s ease,
+    transform 0.12s ease;
+
+  &:focus-visible {
+    outline: 3px solid var(--popover-focus-color, var(--color-ring));
+    outline-offset: 2px;
+  }
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.body {
+  min-height: 0;
+  overflow: hidden auto;
+  overflow-wrap: anywhere;
+  padding: var(--popover-padding, var(--space-4));
+  // Чтобы полоса прокрутки не выступала за скруглённые углы.
+  border-radius: inherit;
+
+  &:focus-visible {
+    outline: 3px solid var(--popover-focus-color, var(--color-ring));
+    outline-offset: -3px;
+  }
+}
+
+// Скрыта визуально, но доступна скринридеру; появляется в фокусе с клавиатуры.
+.close {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+
+  &:focus-visible {
+    position: static;
+    flex: none;
+    width: auto;
+    height: auto;
+    min-height: 44px;
+    margin: 0 var(--space-4) var(--space-4);
+    border: 1px solid var(--popover-border-color, var(--color-border));
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    clip-path: none;
+    cursor: pointer;
+    outline: 3px solid var(--popover-focus-color, var(--color-ring));
+    outline-offset: 2px;
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: var(--popover-title-size, var(--text-base));
+  font-weight: 600;
+  line-height: var(--leading-tight);
+
+  & + * {
+    margin-block-start: var(--space-2);
+  }
+}
+
+.description {
+  margin: 0;
+  color: var(--popover-description-color, var(--color-muted-foreground));
+
+  & + * {
+    margin-block-start: var(--space-3);
+  }
+}
+
+// Повёрнутый квадрат: видны две стороны с границей, остальное сливается с окном.
+.arrow {
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 0 solid var(--popover-border-color, var(--color-border));
+  background: var(--popover-bg, var(--color-surface));
+  rotate: 45deg;
+
+  &[data-side="bottom"] {
+    top: -5.5px;
+    border-width: 1px 0 0 1px;
+  }
+
+  &[data-side="top"] {
+    bottom: -5.5px;
+    border-width: 0 1px 1px 0;
+  }
+
+  &[data-side="right"] {
+    left: -5.5px;
+    border-width: 0 0 1px 1px;
+  }
+
+  &[data-side="left"] {
+    right: -5.5px;
+    border-width: 1px 1px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup {
+    transition: none;
+  }
+}

@@ -1,0 +1,59 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(3rem, 9vw, 7rem);
+}
+
+.hero .eyebrow {
+  margin: 0 0 var(--space-4);
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 5.3vw, 4.7rem);
+  letter-spacing: -0.07em;
+  line-height: 1.13;
+}
+
+.hero h1 em {
+  color: var(--color-primary);
+  font-style: normal;
+}
+
+.hero .intro {
+  color: var(--color-muted-foreground);
+  max-width: 35ch;
+  margin: var(--space-5) 0 var(--space-8);
+  font-size: var(--text-lg);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-5);
+  border: 0;
+  border-radius: 0.7rem;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cta:hover {
+  filter: brightness(1.14);
+}
+
+@media (width <= 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}

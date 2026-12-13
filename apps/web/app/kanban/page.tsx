@@ -1,16 +1,16 @@
-import { Metadata } from "next";
-import styles from "./page.module.scss";
-import type { Task } from "@repo/types";
-import { getTasks } from "../../server/tasks";
+import { Metadata } from "next"
+import styles from "./page.module.scss"
+import type { Task } from "@repo/types"
+import { getTasks } from "../../server/tasks"
 
 export const metadata: Metadata = {
   title: "kanban page",
   description: "",
-};
+}
 
 export default async function KanbanPage() {
-  let tasks: Task[] = await getTasks();
-  console.log(tasks);
+  const tasks: Task[] = await getTasks()
+
   return (
     <div className={styles.kanbanPage}>
       {tasks.map((task) => (
@@ -20,5 +20,5 @@ export default async function KanbanPage() {
         </div>
       ))}
     </div>
-  );
+  )
 }

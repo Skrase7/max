@@ -9,4 +9,4 @@ export const ChevronIcon = () => (
       strokeLinejoin="round"
     />
   </svg>
-);
+)

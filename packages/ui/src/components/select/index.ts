@@ -1,2 +1,2 @@
-export { Select } from "./select";
-export type { SelectProps, SelectOption } from "./select.types";
+export { Select } from "./select"
+export type { SelectProps, SelectOption } from "./select.types"

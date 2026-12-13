@@ -1,9 +1,9 @@
-"use client";
-import { Select as BaseSelect } from "@base-ui/react/select";
-import clsx from "clsx";
-import { useId } from "react";
-import styles from "./select.module.scss";
-import type { SelectOption, SelectProps } from "./select.types";
+"use client"
+import { Select as BaseSelect } from "@base-ui/react/select"
+import clsx from "clsx"
+import { useId } from "react"
+import styles from "./select.module.scss"
+import type { SelectOption, SelectProps } from "./select.types"
 
 const ChevronIcon = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
@@ -15,7 +15,7 @@ const ChevronIcon = () => (
       strokeLinejoin="round"
     />
   </svg>
-);
+)
 
 const CheckIcon = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
@@ -27,7 +27,7 @@ const CheckIcon = () => (
       strokeLinejoin="round"
     />
   </svg>
-);
+)
 
 export const Select = <T extends SelectOption = SelectOption>({
   options,
@@ -42,24 +42,19 @@ export const Select = <T extends SelectOption = SelectOption>({
   itemClassName,
   ...rootProps
 }: SelectProps<T>) => {
-  const errorId = useId();
+  const errorId = useId()
 
   return (
     <div className={clsx(styles.field, className)}>
       <BaseSelect.Root items={options} {...rootProps}>
-        {label && (
-          <BaseSelect.Label className={styles.label}>{label}</BaseSelect.Label>
-        )}
+        {label && <BaseSelect.Label className={styles.label}>{label}</BaseSelect.Label>}
         <BaseSelect.Trigger
           className={clsx(styles.trigger, triggerClassName)}
           aria-label={label ? undefined : ariaLabel}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
         >
-          <BaseSelect.Value
-            className={styles.value}
-            placeholder={placeholder}
-          />
+          <BaseSelect.Value className={styles.value} placeholder={placeholder} />
           <BaseSelect.Icon className={styles.icon}>
             <ChevronIcon />
           </BaseSelect.Icon>
@@ -98,5 +93,5 @@ export const Select = <T extends SelectOption = SelectOption>({
         </p>
       )}
     </div>
-  );
-};
+  )
+}

@@ -1,8 +1,8 @@
-"use client";
-import { Tabs as BaseTabs } from "@base-ui/react/tabs";
-import clsx from "clsx";
-import styles from "./tabs.module.scss";
-import type { TabsOption, TabsProps } from "./tabs.types";
+"use client"
+import { Tabs as BaseTabs } from "@base-ui/react/tabs"
+import clsx from "clsx"
+import styles from "./tabs.module.scss"
+import type { TabsOption, TabsProps } from "./tabs.types"
 
 export const Tabs = <T extends TabsOption = TabsOption>({
   options,
@@ -29,7 +29,7 @@ export const Tabs = <T extends TabsOption = TabsOption>({
       onValueChange &&
       ((next) => {
         // Base UI может вернуть null, если нет ни одной доступной вкладки.
-        if (next !== null) onValueChange(String(next));
+        if (next !== null) onValueChange(String(next))
       })
     }
     className={clsx(styles.root, className)}
@@ -54,13 +54,9 @@ export const Tabs = <T extends TabsOption = TabsOption>({
             renderTab(option)
           ) : (
             <>
-              {option.icon && (
-                <span className={styles.icon}>{option.icon}</span>
-              )}
+              {option.icon && <span className={styles.icon}>{option.icon}</span>}
               {option.label}
-              {option.badge != null && (
-                <span className={styles.badge}>{option.badge}</span>
-              )}
+              {option.badge !== null && <span className={styles.badge}>{option.badge}</span>}
             </>
           )}
         </BaseTabs.Tab>
@@ -81,4 +77,4 @@ export const Tabs = <T extends TabsOption = TabsOption>({
         ),
     )}
   </BaseTabs.Root>
-);
+)

@@ -1,0 +1,28 @@
+.leadForm {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.leadForm label {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.leadForm input {
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 0.65rem;
+  background: var(--color-input);
+  color: var(--color-foreground);
+  font-size: var(--text-base);
+}
+
+.leadForm input:disabled {
+  background: color-mix(in srgb, var(--color-input), var(--color-muted-foreground) 10%);
+  color: var(--color-muted-foreground);
+  cursor: not-allowed;
+}
