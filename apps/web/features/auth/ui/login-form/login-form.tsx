@@ -21,9 +21,9 @@ export const LoginForm = () => {
 
   const router = useRouter()
 
-  const onSubmit: SubmitHandler<FormFields> = async (values) => {
+  const handleLogin: SubmitHandler<FormFields> = async (values) => {
     try {
-      const response = await fetch(`${API_BASE}/auth/login`, {
+      const response = await fetch(`${API_BASE}/mock/auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -61,7 +61,7 @@ export const LoginForm = () => {
     <form
       className={styles.form}
       noValidate
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(handleLogin)}
       aria-labelledby={`${formId}-title`}
     >
       <header className={styles.header}>
@@ -96,7 +96,7 @@ export const LoginForm = () => {
           {errors.root.message}
         </div>
       )}
-      <Button className={styles.submit} disabled={isSubmitting} type="submit" size="l">
+      <Button className={styles.submit} disabled={isSubmitting} type="submit" size="l" fullWidth>
         {isSubmitting ? "Вход..." : "Войти"}
       </Button>
     </form>

@@ -1,69 +1,54 @@
-import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
-import { MOCK_USERS } from '../auth/auth.service.js';
-
-export const MOCK_SETTINGS: Record<string, any> = {
-  '11111111-1111-1111-1111-111111111111': {
-    theme: 'light',
-    language: 'ru',
-    timeFormat: '24h',
-    notifyTaskAssigned: true,
-    notifyTaskDueSoon: true,
-    notifyTaskBlocked: false,
-    dndUntil: null,
-    workHoursEnabled: true,
-    workDays: [1, 2, 3, 4, 5],
-    workHoursStart: '09:00',
-    workHoursEnd: '18:00',
-  },
-  '22222222-2222-2222-2222-222222222222': {
-    theme: 'dark',
-    language: 'ru',
-    timeFormat: '12h',
-    notifyTaskAssigned: true,
-    notifyTaskDueSoon: true,
-    notifyTaskBlocked: true,
-    dndUntil: null,
-    workHoursEnabled: false,
-    workDays: [1, 2, 3, 4, 5],
-    workHoursStart: '09:00',
-    workHoursEnd: '18:00',
-  },
-};
+import { Injectable } from '@nestjs/common';
+import { CreateUserDto } from './dto/create-user.dto.js';
+import { UpdateUserDto } from './dto/update-user.dto.js';
+import { PrismaService } from '../prisma/prisma.service.js';
+import type { User as PrismaUser } from '@repo/database';
+import bcrypt from 'bcrypt';
 
 @Injectable()
 export class UsersService {
-  getProfile(userId: string) {
-    const user = MOCK_USERS.find((u) => u.id === userId);
+  constructor(private readonly prisma: PrismaService) {}
 
-    if (!user) {
-      throw new HttpException(
-        { code: 'NOT_FOUND', message: 'User not found', details: null },
-        HttpStatus.NOT_FOUND,
-      );
-    }
-
-    return {
-      result: {
-        id: user.id,
-        email: user.email,
-        displayName: user.displayName,
-        title: user.title,
-        avatarUrl: null,
-        timezone: user.timezone,
+  async create(createUserDto: CreateUserDto): Promise<PrismaUser> {
+    return this.prisma.user.create({
+      data: {
+        login: createUserDto.login,
+        password: await bcrypt.hash(createUserDto.password, 8),
+        name: createUserDto.name,
+        birthdate: createUserDto.birthdate,
+        roleId: createUserDto.roleId,
       },
-    };
+    });
   }
 
-  getSettings(userId: string) {
-    const settings = MOCK_SETTINGS[userId];
+  async findAll(): Promise<PrismaUser[]> {
+    return this.prisma.user.findMany();
+  }
 
-    if (!settings) {
-      throw new HttpException(
-        { code: 'NOT_FOUND', message: 'Settings not found', details: null },
-        HttpStatus.NOT_FOUND,
-      );
-    }
+  async findOne(id: string): Promise<PrismaUser | null> {
+    return this.prisma.user.findUnique({ where: { id } });
+  }
 
-    return { result: settings };
+  async update(id: string, updateUserDto: UpdateUserDto): Promise<PrismaUser> {
+    return this.prisma.user.update({
+      where: { id },
+      data: {
+        ...(updateUserDto.name !== undefined ? { name: updateUserDto.name } : {}),
+        ...(updateUserDto.login !== undefined
+          ? { login: updateUserDto.login }
+          : {}),
+        ...(updateUserDto.password !== undefined
+          ? { password: await bcrypt.hash(updateUserDto.password, 8) }
+          : {}),
+        ...(updateUserDto.roleId !== undefined ? { roleId: updateUserDto.roleId } : {}),
+        ...(updateUserDto.birthdate !== undefined
+          ? { birthdate: updateUserDto.birthdate }
+          : {}),
+      },
+    });
+  }
+
+  async remove(id: string): Promise<PrismaUser> {
+    return this.prisma.user.delete({ where: { id } });
   }
 }

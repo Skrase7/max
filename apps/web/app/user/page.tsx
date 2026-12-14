@@ -6,14 +6,7 @@ import { Button } from "@repo/ui"
 import { API_BASE } from "../../lib/api"
 import type { UserProfile, UserSettings } from "./page.types"
 import styles from "./page.module.scss"
-
-const themeLabels: Record<string, string> = {
-  light: "Светлая",
-  dark: "Тёмная",
-  system: "Системная",
-}
-const languageLabels: Record<string, string> = { ru: "Русский", en: "Английский" }
-const weekDayLabels = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"]
+import { languageLabels, themeLabels, weekDayLabels } from "./page.constants"
 
 export default function UserPage() {
   const router = useRouter()
@@ -22,6 +15,7 @@ export default function UserPage() {
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
 
+  // Загружаем профиль и настройки текущего пользователя с сохранённым токеном доступа.
   useEffect(() => {
     const token = localStorage.getItem("accessToken")
 
@@ -38,13 +32,16 @@ export default function UserPage() {
           headers: { Authorization: `Bearer ${token}` },
           signal: controller.signal,
         }
+        // Профиль и настройки не зависят друг от друга, поэтому запрашиваем их параллельно.
         const [profileResponse, settingsResponse] = await Promise.all([
-          fetch(`${API_BASE}/users/me`, options),
-          fetch(`${API_BASE}/users/me/settings`, options),
+          fetch(`${API_BASE}/mock/users/me`, options),
+          fetch(`${API_BASE}/mock/users/me/settings`, options),
         ])
 
+        // Игнорируем результат, если загрузка уже была отменена.
         if (controller.signal.aborted) return
 
+        // Если сервер отклонил токен, удаляем его и возвращаем пользователя на страницу входа.
         if (profileResponse.status === 401 || settingsResponse.status === 401) {
           localStorage.removeItem("accessToken")
           router.replace("/auth")
@@ -74,6 +71,8 @@ export default function UserPage() {
     }
 
     void loadUser()
+
+    // Отменяем незавершённые запросы при уходе со страницы или повторном запуске эффекта.
     return () => controller.abort()
   }, [router])
 

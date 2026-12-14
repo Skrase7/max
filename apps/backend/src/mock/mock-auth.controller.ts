@@ -1,9 +1,9 @@
 import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
-import { AuthService } from './auth.service.js';
+import { MockAuthService } from './mock-auth.service.js';
 
-@Controller('auth')
-export class AuthController {
-  constructor(private authService: AuthService) {}
+@Controller('api/v1/mock/auth')
+export class MockAuthController {
+  constructor(private authService: MockAuthService) {}
 
   @HttpCode(HttpStatus.OK)
   @Post('login')

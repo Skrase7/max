@@ -1,103 +1,43 @@
 import {
   Controller,
   Get,
-  Req,
-  UseGuards,
-  Patch,
+  Post,
   Body,
-  HttpException,
-  HttpStatus,
+  Patch,
+  Param,
+  Delete,
+  ParseUUIDPipe,
 } from '@nestjs/common';
-import { UsersService, MOCK_SETTINGS } from './users.service.js';
-import { AuthGuard } from '../auth/auth.guard.js';
-import { MOCK_USERS } from '../auth/auth.service.js';
+import { UsersService } from './users.service.js';
+import { CreateUserDto } from './dto/create-user.dto.js';
+import { UpdateUserDto } from './dto/update-user.dto.js';
 
 @Controller('users')
-@UseGuards(AuthGuard)
 export class UsersController {
-  constructor(private usersService: UsersService) {}
+  constructor(private readonly usersService: UsersService) {}
 
-  @Get('me')
-  getMyProfile(@Req() req: any) {
-    return this.usersService.getProfile(req.user.sub);
+  @Post()
+  create(@Body() createUserDto: CreateUserDto) {
+    return this.usersService.create(createUserDto);
   }
 
-  @Get('me/settings')
-  getMySettings(@Req() req: any) {
-    return this.usersService.getSettings(req.user.sub);
+  @Get()
+  findAll() {
+    return this.usersService.findAll();
   }
 
-  @Patch('me')
-  updateMyProfile(@Req() req: any, @Body() body: any) {
-    const userId = req.user.sub;
-    const user = MOCK_USERS.find((u) => u.id === userId);
-
-    if (!user) {
-      throw new HttpException(
-        { code: 'NOT_FOUND', message: 'User not found', details: null },
-        HttpStatus.NOT_FOUND,
-      );
-    }
-
-    const allowedFields = ['displayName', 'title', 'timezone'];
-    const updates: any = {};
-
-    for (const field of allowedFields) {
-      if (field in body) {
-        updates[field] = body[field];
-      }
-    }
-
-    Object.assign(user, updates);
-
-    return {
-      result: {
-        id: user.id,
-        email: user.email,
-        displayName: user.displayName,
-        title: user.title,
-        avatarUrl: null,
-        timezone: user.timezone,
-      },
-    };
+  @Get(':id')
+  findOne(@Param('id', ParseUUIDPipe) id: string) {
+    return this.usersService.findOne(id);
   }
 
-  @Patch('me/settings')
-  updateMySettings(@Req() req: any, @Body() body: any) {
-    const userId = req.user.sub;
-    const settings = MOCK_SETTINGS[userId];
+  @Patch(':id')
+  update(@Param('id', ParseUUIDPipe) id: string, @Body() updateUserDto: UpdateUserDto) {
+    return this.usersService.update(id, updateUserDto);
+  }
 
-    if (!settings) {
-      throw new HttpException(
-        { code: 'NOT_FOUND', message: 'Settings not found', details: null },
-        HttpStatus.NOT_FOUND,
-      );
-    }
-
-    const allowedFields = [
-      'theme',
-      'language',
-      'timeFormat',
-      'notifyTaskAssigned',
-      'notifyTaskDueSoon',
-      'notifyTaskBlocked',
-      'dndUntil',
-      'workHoursEnabled',
-      'workDays',
-      'workHoursStart',
-      'workHoursEnd',
-    ];
-
-    const updates: any = {};
-
-    for (const field of allowedFields) {
-      if (field in body) {
-        updates[field] = body[field];
-      }
-    }
-
-    Object.assign(settings, updates);
-
-    return { result: settings };
+  @Delete(':id')
+  remove(@Param('id', ParseUUIDPipe) id: string) {
+    return this.usersService.remove(id);
   }
 }

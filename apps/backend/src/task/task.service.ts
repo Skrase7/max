@@ -1,45 +1,51 @@
 import { Injectable } from '@nestjs/common';
 import { CreateTaskDto } from './dto/create-task.dto.js';
 import { UpdateTaskDto } from './dto/update-task.dto.js';
-import type { Task } from '@repo/types';
-
-let tasks: Task[] = [
-  {
-    id: '1',
-    title: 'title 1',
-    description: 'description 1',
-  },
-  {
-    id: '2',
-    title: 'title 2',
-    description: 'description 2',
-  },
-  {
-    id: '3',
-    title: 'title 3',
-    description: 'description 3',
-  },
-];
+import { PrismaService } from '../prisma/prisma.service.js';
+import type { Task as PrismaTask } from '@repo/database';
 
 @Injectable()
 export class TaskService {
-  create(createTaskDto: CreateTaskDto) {
-    return 'This action adds a new task';
+  constructor(private readonly prisma: PrismaService) {}
+
+  async create(createTaskDto: CreateTaskDto) {
+    return this.prisma.task.create({
+      data: {
+        title: createTaskDto.title,
+        description: createTaskDto.description,
+        isDone: createTaskDto.isDone,
+        authorId: createTaskDto.authorId,
+        assigneeId: createTaskDto.assigneeId,
+      },
+    });
   }
 
-  findAll() {
-    return tasks;
+  async findAll(): Promise<PrismaTask[]> {
+    return this.prisma.task.findMany();
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} task`;
+  async findOne(id: string) {
+    return this.prisma.task.findUnique({ where: { id: id } });
   }
 
-  update(id: number, updateTaskDto: UpdateTaskDto) {
-    return `This action updates a #${id} task`;
+  async update(id: string, updateTaskDto: UpdateTaskDto) {
+    return this.prisma.task.update({
+      where: { id },
+      data: {
+        ...(updateTaskDto.title !== undefined ? { title: updateTaskDto.title } : {}),
+        ...(updateTaskDto.description !== undefined
+          ? { description: updateTaskDto.description }
+          : {}),
+        ...(updateTaskDto.isDone !== undefined ? { isDone: updateTaskDto.isDone } : {}),
+        ...(updateTaskDto.authorId !== undefined ? { authorId: updateTaskDto.authorId } : {}),
+        ...(updateTaskDto.assigneeId !== undefined
+          ? { assigneeId: updateTaskDto.assigneeId }
+          : {}),
+      },
+    });
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} task`;
+  async remove(id: string) {
+    return this.prisma.task.delete({ where: { id } });
   }
 }

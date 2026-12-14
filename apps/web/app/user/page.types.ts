@@ -1,3 +1,6 @@
+export type Theme = "light" | "dark" | "system"
+export type Language = "ru" | "en"
+
 export interface UserProfile {
   id: string
   email: string
@@ -8,8 +11,8 @@ export interface UserProfile {
 }
 
 export interface UserSettings {
-  theme: string
-  language: string
+  theme: Theme
+  language: Language
   timeFormat: string
   notifyTaskAssigned: boolean
   notifyTaskDueSoon: boolean
