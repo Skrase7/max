@@ -6,10 +6,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="ru">
-      <body>
-        <div className="p-20 bg-amber-50">{children}</div>
-      </body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   )
 }
