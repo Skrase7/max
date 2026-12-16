@@ -7,6 +7,7 @@ import { sizeStylesMap, variantStylesMap } from "./style-maps"
 export const Button = ({
   variant = "primary",
   size = "m",
+  fullWidth = false,
   isLoading = false,
   leftIcon,
   rightIcon,
@@ -24,6 +25,7 @@ export const Button = ({
         styles.button,
         variantStylesMap.get(variant),
         sizeStylesMap.get(size),
+        fullWidth && styles.fullWidth,
         className,
       )}
       {...props}
