@@ -1,4 +1,4 @@
-import { API_BASE } from "../../../shared/api"
+import { API_BASE } from "@/shared/api"
 
 export function fetchUserAccount(token: string, signal: AbortSignal) {
   const options = {

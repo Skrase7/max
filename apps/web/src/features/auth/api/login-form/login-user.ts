@@ -1,4 +1,4 @@
-import { API_BASE } from "../../../../shared/api"
+import { API_BASE } from "@/shared/api"
 
 export const loginUser = async (values: { email: string; password: string }) => {
   const response = await fetch(`${API_BASE}/mock/auth/login`, {

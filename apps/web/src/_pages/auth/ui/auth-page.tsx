@@ -2,7 +2,7 @@
 
 import { useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { LoginForm } from "../../../features/auth"
+import { LoginForm } from "@/features/auth"
 
 import styles from "./auth-page.module.scss"
 

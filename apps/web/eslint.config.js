@@ -15,7 +15,7 @@ const fsdLayerConfigs = fsdLayers.slice(1).map((layer, index) => {
         {
           patterns: [
             {
-              regex: `^(?:\\.\\.?/)+(?:src/)?(?:${higherLayers})(?:/|$)`,
+              regex: `^(?:@/|(?:\\.\\.?/)+(?:src/)?)(?:${higherLayers})(?:/|$)`,
               message: `Слой ${layer} не может импортировать модули из верхних слоёв FSD.`,
             },
           ],
