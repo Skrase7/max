@@ -1,67 +1,17 @@
 "use client"
 
-import { type SubmitHandler, useForm } from "react-hook-form"
-import { useId } from "react"
-
-import { type LoginResponse, schema, type FormFields } from "./login-form.types"
-import { Button, Input } from "@repo/ui"
-import { zodResolver } from "@hookform/resolvers/zod"
+import { useLoginForm } from "../../model/login-form/use-login-form"
 import styles from "./login-form.module.scss"
-import { useRouter } from "next/navigation"
-import { API_BASE } from "../../../../shared/api"
+import { Button, Input } from "@repo/ui"
 
 export const LoginForm = () => {
-  const formId = useId()
-  const {
-    register,
-    handleSubmit,
-    setError,
-    formState: { errors, isSubmitting },
-  } = useForm<FormFields>({ resolver: zodResolver(schema) })
-
-  const router = useRouter()
-
-  const handleLogin: SubmitHandler<FormFields> = async (values) => {
-    try {
-      const response = await fetch(`${API_BASE}/mock/auth/login`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: values.email,
-          pass: values.password,
-        }),
-      })
-
-      if (!response.ok) {
-        setError("root", {
-          type: "server",
-          message:
-            response.status === 401
-              ? "Неверная электронная почта или пароль."
-              : "Не удалось войти. Попробуйте ещё раз.",
-        })
-        return
-      }
-
-      const data: LoginResponse = await response.json()
-
-      localStorage.setItem("accessToken", data.result.accessToken)
-      router.replace("/user")
-    } catch {
-      setError("root", {
-        type: "server",
-        message: "Не удалось завершить вход. Проверьте соединение и попробуйте ещё раз.",
-      })
-    }
-  }
+  const { formId, register, onSubmit, errors, isSubmitting } = useLoginForm()
 
   return (
     <form
       className={styles.form}
       noValidate
-      onSubmit={handleSubmit(handleLogin)}
+      onSubmit={onSubmit}
       aria-labelledby={`${formId}-title`}
     >
       <header className={styles.header}>
