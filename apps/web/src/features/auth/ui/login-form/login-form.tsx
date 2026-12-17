@@ -8,7 +8,7 @@ import { Button, Input } from "@repo/ui"
 import { zodResolver } from "@hookform/resolvers/zod"
 import styles from "./login-form.module.scss"
 import { useRouter } from "next/navigation"
-import { API_BASE } from "../../../../lib/api"
+import { API_BASE } from "../../../../../lib/api"
 
 export const LoginForm = () => {
   const formId = useId()

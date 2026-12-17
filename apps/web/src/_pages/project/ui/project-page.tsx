@@ -1,0 +1,11 @@
+import type { ProjectPageProps } from "./project-page.types"
+
+export async function ProjectPage({ params }: ProjectPageProps) {
+  const { workspaceId, projectId } = await params
+
+  return (
+    <main>
+      Обзор проекта {projectId} в пространстве {workspaceId}
+    </main>
+  )
+}
