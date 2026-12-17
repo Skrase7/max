@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint --max-warnings 0",
-    "check-types": "next typegen && tsc --noEmit"
+    "check-types": "next typegen && tsc --noEmit",
+    "lint:fsd": "CHOKIDAR_USEPOLLING=1 steiger ./src"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",
@@ -24,6 +25,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@feature-sliced/steiger-plugin": "^0.8.2",
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@types/node": "26.4.1",
@@ -32,6 +34,7 @@
     "@typescript/native": "npm:typescript@7.0.2",
     "eslint": "10.9.1",
     "sass-embedded": "^1.108.2",
+    "steiger": "^0.10.0",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "typescript-eslint": "^8.72.2"
   }
