@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@repo/ui"
-import { API_BASE } from "../../../../lib/api"
+import { API_BASE } from "../../../shared/api"
 import type { UserProfile, UserSettings } from "./user-page.types"
 import styles from "./user-page.module.scss"
 import { languageLabels, themeLabels, weekDayLabels } from "./user-page.constants"
