@@ -1,4 +1,4 @@
-import type { Language, Theme } from "./user-page.types"
+import type { Language, Theme } from "../model/user-page.types"
 
 export const themeLabels = {
   light: "Светлая",
