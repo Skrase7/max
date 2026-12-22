@@ -1,3 +1,3 @@
 export interface WorkspaceNavigationProps {
-  workspaceId: string;
+  workspaceId: string
 }

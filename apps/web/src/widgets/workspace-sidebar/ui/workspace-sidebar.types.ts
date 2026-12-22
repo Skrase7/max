@@ -1,3 +1,3 @@
 export interface WorkspaceSidebarProps {
-  workspaceId: string;
+  workspaceId: string
 }

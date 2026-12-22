@@ -1,6 +1,6 @@
-import type { Project } from "../../../entities/project";
+import type { Project } from "../../../entities/project"
 
 export interface ProjectListProps {
-  workspaceId: string;
-  projects: readonly Project[];
+  workspaceId: string
+  projects: readonly Project[]
 }

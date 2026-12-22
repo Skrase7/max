@@ -1,21 +1,21 @@
-import bcrypt from "bcrypt";
-import { PrismaClient } from "../../generated/prisma/client";
-import { PrismaPg } from "@prisma/adapter-pg";
+import bcrypt from "bcrypt"
+import { PrismaClient } from "../../generated/prisma/client"
+import { PrismaPg } from "@prisma/adapter-pg"
 
-const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
-const prisma = new PrismaClient({ adapter });
+const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
+const prisma = new PrismaClient({ adapter })
 
 async function main() {
-  const roleNames = ["Владелец", "Администратор", "Участник"];
-  const roles = new Map<string, string>();
+  const roleNames = ["Владелец", "Администратор", "Участник"]
+  const roles = new Map<string, string>()
 
   for (const name of roleNames) {
     const role = await prisma.role.upsert({
       where: { name },
       update: {},
       create: { name },
-    });
-    roles.set(name, role.id);
+    })
+    roles.set(name, role.id)
   }
 
   const seedUsers = [
@@ -37,16 +37,16 @@ async function main() {
       password: "member-dev-only",
       roleName: "Участник",
     },
-  ];
-  const userIds = new Map<string, string>();
+  ]
+  const userIds = new Map<string, string>()
 
   for (const seedUser of seedUsers) {
-    const roleId = roles.get(seedUser.roleName);
+    const roleId = roles.get(seedUser.roleName)
     if (!roleId) {
-      throw new Error(`Missing seeded role: ${seedUser.roleName}`);
+      throw new Error(`Missing seeded role: ${seedUser.roleName}`)
     }
 
-    const password = await bcrypt.hash(seedUser.password, 8);
+    const password = await bcrypt.hash(seedUser.password, 8)
     const user = await prisma.user.upsert({
       where: { login: seedUser.login },
       update: { name: seedUser.name, password, roleId },
@@ -56,20 +56,20 @@ async function main() {
         password,
         roleId,
       },
-    });
-    userIds.set(seedUser.login, user.id);
+    })
+    userIds.set(seedUser.login, user.id)
   }
 
-  const ownerId = userIds.get("owner");
-  const memberId = userIds.get("member");
+  const ownerId = userIds.get("owner")
+  const memberId = userIds.get("member")
   if (!ownerId || !memberId) {
-    throw new Error("Seed users for task author and assignee were not created");
+    throw new Error("Seed users for task author and assignee were not created")
   }
 
   await prisma.task.updateMany({
     where: { authorId: null },
     data: { authorId: ownerId, assigneeId: memberId },
-  });
+  })
 
   if ((await prisma.task.count()) === 0) {
     const seedTasks = [
@@ -88,21 +88,21 @@ async function main() {
         description: "Проверить подключение к БД",
         isDone: false,
       },
-    ];
+    ]
 
     for (const task of seedTasks) {
       await prisma.task.create({
         data: { ...task, authorId: ownerId, assigneeId: memberId },
-      });
+      })
     }
   }
 }
 
 main()
   .catch((error) => {
-    console.error(error);
-    process.exitCode = 1;
+    console.error(error)
+    process.exitCode = 1
   })
   .finally(async () => {
-    await prisma.$disconnect();
-  });
+    await prisma.$disconnect()
+  })

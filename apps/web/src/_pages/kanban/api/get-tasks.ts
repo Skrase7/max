@@ -1,5 +1,11 @@
-export const getTasks = async () => {
-  const tasks = await fetch("http://localhost:5005/task")
+const API_BASE = "http://localhost:5005"
 
-  return tasks.json()
+export const getTasks = async () => {
+  const response = await fetch(`${API_BASE}/task`)
+
+  if (!response.ok) {
+    throw new Error("Не удалось загрузить задачи")
+  }
+
+  return response.json()
 }

@@ -1,6 +1,6 @@
-import type { Workspace } from "../../../entities/workspace";
+import type { Workspace } from "../../../entities/workspace"
 
 export interface WorkspaceSwitcherProps {
-  currentWorkspace: Workspace;
-  workspaces: readonly Workspace[];
+  currentWorkspace: Workspace
+  workspaces: readonly Workspace[]
 }

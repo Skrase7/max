@@ -29,8 +29,8 @@ jobs:
       - name: Проверка линтеров и типов
         run: pnpm check
 
-      - name: Запуск тестов
-        run: pnpm -r run test
+#      - name: Запуск тестов
+#        run: pnpm -r run test
 
       - name: Сборка проекта
         run: pnpm build

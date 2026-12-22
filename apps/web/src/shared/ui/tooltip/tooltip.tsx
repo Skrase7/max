@@ -1,5 +1,5 @@
-import styles from "./tooltip.module.scss";
-import type { TooltipProps } from "./tooltip.types";
+import styles from "./tooltip.module.scss"
+import type { TooltipProps } from "./tooltip.types"
 
 export function Tooltip({ children, content }: TooltipProps) {
   return (
@@ -9,5 +9,5 @@ export function Tooltip({ children, content }: TooltipProps) {
         {content}
       </span>
     </span>
-  );
+  )
 }

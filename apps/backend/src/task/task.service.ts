@@ -1,8 +1,8 @@
-import { Injectable } from '@nestjs/common';
-import { CreateTaskDto } from './dto/create-task.dto.js';
-import { UpdateTaskDto } from './dto/update-task.dto.js';
-import { PrismaService } from '../prisma/prisma.service.js';
-import type { Task as PrismaTask } from '@repo/database';
+import { Injectable } from "@nestjs/common"
+import { CreateTaskDto } from "./dto/create-task.dto.js"
+import { UpdateTaskDto } from "./dto/update-task.dto.js"
+import { PrismaService } from "../prisma/prisma.service.js"
+import type { Task as PrismaTask } from "@repo/database"
 
 @Injectable()
 export class TaskService {
@@ -17,15 +17,15 @@ export class TaskService {
         authorId: createTaskDto.authorId,
         assigneeId: createTaskDto.assigneeId,
       },
-    });
+    })
   }
 
   async findAll(): Promise<PrismaTask[]> {
-    return this.prisma.task.findMany();
+    return this.prisma.task.findMany()
   }
 
   async findOne(id: string) {
-    return this.prisma.task.findUnique({ where: { id: id } });
+    return this.prisma.task.findUnique({ where: { id: id } })
   }
 
   async update(id: string, updateTaskDto: UpdateTaskDto) {
@@ -38,14 +38,12 @@ export class TaskService {
           : {}),
         ...(updateTaskDto.isDone !== undefined ? { isDone: updateTaskDto.isDone } : {}),
         ...(updateTaskDto.authorId !== undefined ? { authorId: updateTaskDto.authorId } : {}),
-        ...(updateTaskDto.assigneeId !== undefined
-          ? { assigneeId: updateTaskDto.assigneeId }
-          : {}),
+        ...(updateTaskDto.assigneeId !== undefined ? { assigneeId: updateTaskDto.assigneeId } : {}),
       },
-    });
+    })
   }
 
   async remove(id: string) {
-    return this.prisma.task.delete({ where: { id } });
+    return this.prisma.task.delete({ where: { id } })
   }
 }

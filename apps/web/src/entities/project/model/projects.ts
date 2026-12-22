@@ -1,12 +1,12 @@
 export interface ProjectChat {
-  id: string;
-  name: string;
+  id: string
+  name: string
 }
 
 export interface Project {
-  id: string;
-  name: string;
-  chats: readonly ProjectChat[];
+  id: string
+  name: string
+  chats: readonly ProjectChat[]
 }
 
 export const MOCK_PROJECTS: readonly Project[] = [
@@ -27,4 +27,4 @@ export const MOCK_PROJECTS: readonly Project[] = [
       { id: "design", name: "дизайн" },
     ],
   },
-];
+]
