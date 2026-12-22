@@ -1,6 +1,6 @@
 import styles from "./icon-button.module.scss"
 import clsx from "clsx"
-import type { IconButtonProps } from "./types"
+import type { IconButtonProps } from "./icon-button.types"
 import { Button } from "../button"
 
 export const IconButton = ({

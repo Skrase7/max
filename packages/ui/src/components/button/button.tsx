@@ -1,7 +1,7 @@
 "use client"
 import clsx from "clsx"
 import styles from "./button.module.scss"
-import type { ButtonProps } from "./types"
+import type { ButtonProps } from "./button.types"
 import { sizeStylesMap, variantStylesMap } from "./style-maps"
 
 export const Button = ({

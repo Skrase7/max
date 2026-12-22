@@ -5,10 +5,4 @@ export const schema = z.object({
   password: z.string().min(1, "Введите пароль"),
 })
 
-export interface LoginResponse {
-  result: {
-    accessToken: string
-  }
-}
-
 export type FormFields = z.infer<typeof schema>
