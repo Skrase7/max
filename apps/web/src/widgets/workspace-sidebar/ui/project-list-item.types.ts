@@ -1,7 +1,7 @@
-import type { Project } from "../../../entities/project";
+import type { Project } from "../../../entities/project"
 
 export interface ProjectListItemProps {
-  workspaceId: string;
-  project: Project;
-  defaultOpen?: boolean;
+  workspaceId: string
+  project: Project
+  defaultOpen?: boolean
 }

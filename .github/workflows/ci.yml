@@ -1,0 +1,36 @@
+name: Проверка проекта
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  checks:
+    name: Проверка качества кода
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Загрузка репозитория
+        uses: actions/checkout@v6
+
+      - name: Установка Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Установка pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - name: Установка зависимостей
+        run: pnpm install --frozen-lockfile
+
+      - name: Проверка линтеров и типов
+        run: pnpm check
+
+#      - name: Запуск тестов
+#        run: pnpm -r run test
+
+      - name: Сборка проекта
+        run: pnpm build

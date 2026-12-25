@@ -6,4 +6,4 @@ export {
   MessageIcon,
   PlusIcon,
   SettingsIcon,
-} from "./icons";
+} from "./icons"

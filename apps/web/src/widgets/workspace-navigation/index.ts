@@ -1,1 +1,1 @@
-export { WorkspaceNavigation } from "./ui/workspace-navigation";
+export { WorkspaceNavigation } from "./ui/workspace-navigation"

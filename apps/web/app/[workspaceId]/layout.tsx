@@ -1,18 +1,18 @@
-import styles from "./layout.module.scss";
-import { WorkspaceNavigation } from "../../src/widgets/workspace-navigation";
+import styles from "./layout.module.scss"
+import { WorkspaceNavigation } from "../../src/widgets/workspace-navigation"
 
 interface WorkspaceLayoutProps {
-  children: React.ReactNode;
+  children: React.ReactNode
   params: Promise<{
-    workspaceId: string;
-  }>;
+    workspaceId: string
+  }>
 }
 
 export default async function WorkspaceLayout({
   children,
   params,
 }: Readonly<WorkspaceLayoutProps>) {
-  const { workspaceId } = await params;
+  const { workspaceId } = await params
 
   return (
     <div className={styles.workspace} data-theme="brand">
@@ -21,5 +21,5 @@ export default async function WorkspaceLayout({
         {children}
       </div>
     </div>
-  );
+  )
 }
