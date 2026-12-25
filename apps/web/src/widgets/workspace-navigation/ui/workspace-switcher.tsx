@@ -1,40 +1,37 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { Avatar } from "../../../shared/ui/avatar";
-import styles from "./workspace-navigation.module.scss";
-import type { WorkspaceSwitcherProps } from "./workspace-switcher.types";
+import Link from "next/link"
+import { useEffect, useRef, useState } from "react"
+import { Avatar } from "@/shared/ui/avatar"
+import styles from "./workspace-navigation.module.scss"
+import type { WorkspaceSwitcherProps } from "./workspace-switcher.types"
 
 // временное решение, потом можно будет заменить на ui элемент
 
-export function WorkspaceSwitcher({
-  currentWorkspace,
-  workspaces,
-}: WorkspaceSwitcherProps) {
-  const [isOpen, setIsOpen] = useState(false);
-  const switcherRef = useRef<HTMLDivElement>(null);
+export function WorkspaceSwitcher({ currentWorkspace, workspaces }: WorkspaceSwitcherProps) {
+  const [isOpen, setIsOpen] = useState(false)
+  const switcherRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) return
 
     const closeOnOutsideClick = (event: MouseEvent) => {
       if (!switcherRef.current?.contains(event.target as Node)) {
-        setIsOpen(false);
+        setIsOpen(false)
       }
-    };
+    }
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
-    };
+      if (event.key === "Escape") setIsOpen(false)
+    }
 
-    document.addEventListener("mousedown", closeOnOutsideClick);
-    document.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("mousedown", closeOnOutsideClick)
+    document.addEventListener("keydown", closeOnEscape)
 
     return () => {
-      document.removeEventListener("mousedown", closeOnOutsideClick);
-      document.removeEventListener("keydown", closeOnEscape);
-    };
-  }, [isOpen]);
+      document.removeEventListener("mousedown", closeOnOutsideClick)
+      document.removeEventListener("keydown", closeOnEscape)
+    }
+  }, [isOpen])
 
   return (
     <div className={styles.workspaceSwitcher} ref={switcherRef}>
@@ -46,18 +43,14 @@ export function WorkspaceSwitcher({
         aria-haspopup="menu"
         onClick={() => setIsOpen((open) => !open)}
       >
-        <Avatar
-          name={currentWorkspace.label}
-          shape="rounded"
-          variant="workspace"
-        />
+        <Avatar name={currentWorkspace.label} shape="rounded" variant="workspace" />
       </button>
 
       {isOpen && (
         <div className={styles.switcherMenu} data-theme="light" role="menu">
           <ul className={styles.workspaceList}>
             {workspaces.map(({ value, label }) => {
-              const isCurrent = value === currentWorkspace.value;
+              const isCurrent = value === currentWorkspace.value
 
               return (
                 <li key={value}>
@@ -71,7 +64,7 @@ export function WorkspaceSwitcher({
                     {label}
                   </Link>
                 </li>
-              );
+              )
             })}
           </ul>
 
@@ -89,5 +82,5 @@ export function WorkspaceSwitcher({
         </div>
       )}
     </div>
-  );
+  )
 }

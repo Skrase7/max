@@ -1,6 +1,14 @@
 import { Logger } from "@nestjs/common"
-import { WebSocketGateway, OnGatewayConnection, OnGatewayDisconnect } from "@nestjs/websockets"
-import type { Socket } from "socket.io"
+import {
+  WebSocketGateway,
+  OnGatewayConnection,
+  OnGatewayDisconnect,
+  SubscribeMessage,
+  MessageBody,
+  ConnectedSocket,
+  WebSocketServer,
+} from "@nestjs/websockets"
+import type { Socket, Server } from "socket.io"
 
 @WebSocketGateway({
   cors: {
@@ -8,6 +16,9 @@ import type { Socket } from "socket.io"
   },
 })
 export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
+  @WebSocketServer()
+  private server: Server
+
   private readonly logger = new Logger(ChatGateway.name)
 
   handleConnection(client: Socket) {
@@ -16,5 +27,12 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
 
   handleDisconnect(client: Socket) {
     this.logger.log(`Клиент отключился: ${client.id}`)
+  }
+
+  @SubscribeMessage("message:send")
+  handleMessage(@MessageBody() message: string, @ConnectedSocket() client: Socket) {
+    this.logger.log(`Клиент ${client.id} отправил сообщение: ${message}`)
+
+    this.server.emit("message:created", message)
   }
 }

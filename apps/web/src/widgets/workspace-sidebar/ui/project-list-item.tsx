@@ -1,26 +1,22 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
-import {
-  BoardIcon,
-  ChevronRightIcon,
-  PlusIcon,
-} from "../../../shared/ui/icon";
-import type { ProjectListItemProps } from "./project-list-item.types";
-import styles from "./workspace-sidebar.module.scss";
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { useState } from "react"
+import { BoardIcon, ChevronRightIcon, PlusIcon } from "@/shared/ui/icon"
+import type { ProjectListItemProps } from "./project-list-item.types"
+import styles from "./workspace-sidebar.module.scss"
 
 export function ProjectListItem({
   workspaceId,
   project,
   defaultOpen = false,
 }: ProjectListItemProps) {
-  const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(defaultOpen);
-  const projectHref = `/${workspaceId}/${project.id}`;
-  const boardHref = `${projectHref}/board`;
-  const navigationId = `project-${project.id}-navigation`;
+  const pathname = usePathname()
+  const [isOpen, setIsOpen] = useState(defaultOpen)
+  const projectHref = `/${workspaceId}/${project.id}`
+  const boardHref = `${projectHref}/board`
+  const navigationId = `project-${project.id}-navigation`
 
   return (
     <li className={styles.project}>
@@ -73,7 +69,7 @@ export function ProjectListItem({
           </li>
 
           {project.chats.map((chat) => {
-            const chatHref = `${projectHref}/${chat.id}`;
+            const chatHref = `${projectHref}/${chat.id}`
 
             return (
               <li key={chat.id}>
@@ -88,10 +84,10 @@ export function ProjectListItem({
                   {chat.name}
                 </Link>
               </li>
-            );
+            )
           })}
         </ul>
       )}
     </li>
-  );
+  )
 }
