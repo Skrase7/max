@@ -1,6 +1,6 @@
 "use client"
 
-import { Accordion, AddIcon } from "@repo/ui"
+import { Accordion, AddIcon, IconButton } from "@repo/ui"
 import { ProjectListItem } from "./project-list-item"
 import type { ProjectListProps } from "./project-list.types"
 import styles from "./workspace-sidebar.module.scss"
@@ -12,9 +12,7 @@ export function ProjectList({ workspaceId, projects }: ProjectListProps) {
         <h3 className={styles.sectionTitle} id="projects-title">
           Проекты
         </h3>
-        <button className={styles.sectionAction} type="button" aria-label="Добавить проект">
-          {AddIcon}
-        </button>
+        <IconButton variant="ghost" size="xs" icon={AddIcon} aria-label="Добавить проект" />
       </div>
 
       <Accordion.Root

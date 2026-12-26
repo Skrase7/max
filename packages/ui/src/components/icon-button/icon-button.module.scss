@@ -24,6 +24,12 @@
     color: var(--color-primary);
   }
 
+  &.xs {
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+  }
+
   &.s {
     width: 2rem;
     padding-inline: 0;

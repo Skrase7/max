@@ -1,6 +1,6 @@
 "use client"
 
-import { AddIcon, Popover } from "@repo/ui"
+import { AddIcon, Button, Popover } from "@repo/ui"
 import Link from "next/link"
 import { useState } from "react"
 import { Avatar } from "../../../shared/ui/avatar"
@@ -50,10 +50,16 @@ export function WorkspaceSwitcher({ currentWorkspace, workspaces }: WorkspaceSwi
       </ul>
 
       <div className={styles.menuFooter}>
-        <button className={styles.createWorkspace} type="button" onClick={() => setIsOpen(false)}>
-          {AddIcon}
+        <Button
+          className={styles.createWorkspace}
+          variant="ghost"
+          size="s"
+          fullWidth
+          leftIcon={AddIcon}
+          onClick={() => setIsOpen(false)}
+        >
           Создать рабочее пространство
-        </button>
+        </Button>
       </div>
     </Popover>
   )

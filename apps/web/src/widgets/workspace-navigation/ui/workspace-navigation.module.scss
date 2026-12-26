@@ -48,8 +48,7 @@
   list-style: none;
 }
 
-.workspaceLink,
-.createWorkspace {
+.workspaceLink {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -76,6 +75,12 @@
 
 .workspaceLink[data-active] {
   font-weight: 600;
+}
+
+.switcherMenu .menuFooter .createWorkspace {
+  justify-content: flex-start;
+  padding-inline: var(--space-2);
+  font-size: var(--text-xs);
 }
 
 .menuFooter {

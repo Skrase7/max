@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Accordion, AddIcon, BoardIcon, ChannelIcon, ChevronRightIcon } from "@repo/ui"
+import { Accordion, AddIcon, BoardIcon, ChannelIcon, ChevronRightIcon, IconButton } from "@repo/ui"
 import type { ProjectListItemProps } from "./project-list-item.types"
 import styles from "./workspace-sidebar.module.scss"
 
@@ -31,15 +31,13 @@ export function ProjectListItem({ workspaceId, project }: ProjectListItemProps) 
           {project.name}
         </Link>
 
-        <button
-          className={`${styles.sectionAction} ${styles.addChannel}`}
-          type="button"
+        <IconButton
+          className={styles.addChannel}
+          variant="ghost"
+          size="xs"
+          icon={AddIcon}
           aria-label={`Добавить канал в проект ${project.name}`}
-        >
-          <span className={styles.addChannelIcon} aria-hidden>
-            {AddIcon}
-          </span>
-        </button>
+        />
       </div>
 
       <Accordion.Panel>
