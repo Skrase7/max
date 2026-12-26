@@ -205,6 +205,10 @@
   white-space: nowrap;
 }
 
+.projectHeading {
+  margin: 0;
+}
+
 .projectToggle {
   display: grid;
   flex: none;
@@ -229,7 +233,7 @@
     }
   }
 
-  span[data-open] {
+  &[aria-expanded="true"] span {
     transform: rotate(90deg);
   }
 }

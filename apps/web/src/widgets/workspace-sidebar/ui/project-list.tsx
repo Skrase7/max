@@ -1,4 +1,6 @@
-import { AddIcon } from "@repo/ui"
+"use client"
+
+import { Accordion, AddIcon } from "@repo/ui"
 import { ProjectListItem } from "./project-list-item"
 import type { ProjectListProps } from "./project-list.types"
 import styles from "./workspace-sidebar.module.scss"
@@ -15,16 +17,16 @@ export function ProjectList({ workspaceId, projects }: ProjectListProps) {
         </button>
       </div>
 
-      <ul className={styles.projectList}>
-        {projects.map((project, index) => (
-          <ProjectListItem
-            key={project.id}
-            workspaceId={workspaceId}
-            project={project}
-            defaultOpen={index === 0}
-          />
+      <Accordion.Root
+        render={<ul />}
+        className={styles.projectList}
+        multiple
+        defaultValue={projects[0] ? [projects[0].id] : []}
+      >
+        {projects.map((project) => (
+          <ProjectListItem key={project.id} workspaceId={workspaceId} project={project} />
         ))}
-      </ul>
+      </Accordion.Root>
     </section>
   )
 }
