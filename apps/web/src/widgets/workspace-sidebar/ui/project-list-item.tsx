@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
-import { BoardIcon, ChevronRightIcon, PlusIcon } from "../../../shared/ui/icon"
+import { AddIcon, BoardIcon, ChannelIcon, ChevronRightIcon } from "@repo/ui"
 import type { ProjectListItemProps } from "./project-list-item.types"
 import styles from "./workspace-sidebar.module.scss"
 
@@ -30,7 +30,7 @@ export function ProjectListItem({
           onClick={() => setIsOpen((currentValue) => !currentValue)}
         >
           <span data-open={isOpen || undefined} aria-hidden>
-            <ChevronRightIcon />
+            {ChevronRightIcon}
           </span>
         </button>
 
@@ -48,7 +48,7 @@ export function ProjectListItem({
           aria-label={`Добавить канал в проект ${project.name}`}
         >
           <span className={styles.addChannelIcon} aria-hidden>
-            <PlusIcon />
+            {AddIcon}
           </span>
         </button>
       </div>
@@ -62,7 +62,7 @@ export function ProjectListItem({
               href={boardHref}
             >
               <span className={styles.navigationIcon} aria-hidden>
-                <BoardIcon />
+                {BoardIcon}
               </span>
               Канбан
             </Link>
@@ -79,7 +79,7 @@ export function ProjectListItem({
                   href={chatHref}
                 >
                   <span className={styles.navigationIcon} aria-hidden>
-                    #
+                    {ChannelIcon}
                   </span>
                   {chat.name}
                 </Link>

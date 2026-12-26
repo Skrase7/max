@@ -1,7 +1,7 @@
 import { MOCK_CONVERSATIONS } from "../../../entities/direct-message"
 import { MOCK_PROJECTS } from "../../../entities/project"
 import { getWorkspaceById } from "../../../entities/workspace"
-import { SettingsIcon } from "../../../shared/ui/icon"
+import { SettingsIcon } from "@repo/ui"
 import { DirectMessageList } from "./direct-message-list"
 import { ProjectList } from "./project-list"
 import styles from "./workspace-sidebar.module.scss"
@@ -19,7 +19,7 @@ export function WorkspaceSidebar({ workspaceId }: WorkspaceSidebarProps) {
           type="button"
           aria-label="Настройки рабочего пространства"
         >
-          <SettingsIcon />
+          {SettingsIcon}
         </button>
       </div>
       <ProjectList workspaceId={workspaceId} projects={MOCK_PROJECTS} />

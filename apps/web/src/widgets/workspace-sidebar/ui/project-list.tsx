@@ -1,3 +1,4 @@
+import { AddIcon } from "@repo/ui"
 import { ProjectListItem } from "./project-list-item"
 import type { ProjectListProps } from "./project-list.types"
 import styles from "./workspace-sidebar.module.scss"
@@ -10,7 +11,7 @@ export function ProjectList({ workspaceId, projects }: ProjectListProps) {
           Проекты
         </h3>
         <button className={styles.sectionAction} type="button" aria-label="Добавить проект">
-          <span aria-hidden>+</span>
+          {AddIcon}
         </button>
       </div>
 

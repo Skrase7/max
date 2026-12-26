@@ -1,5 +1,6 @@
 "use client"
 
+import { AddIcon } from "@repo/ui"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { Avatar } from "../../../shared/ui/avatar"
@@ -75,7 +76,7 @@ export function WorkspaceSwitcher({ currentWorkspace, workspaces }: WorkspaceSwi
               role="menuitem"
               onClick={() => setIsOpen(false)}
             >
-              <span aria-hidden>+</span>
+              {AddIcon}
               Создать рабочее пространство
             </button>
           </div>
