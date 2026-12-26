@@ -49,3 +49,9 @@ export const Accordion = ({
     ))}
   </BaseAccordion.Root>
 )
+
+Accordion.Root = BaseAccordion.Root
+Accordion.Item = BaseAccordion.Item
+Accordion.Header = BaseAccordion.Header
+Accordion.Trigger = BaseAccordion.Trigger
+Accordion.Panel = BaseAccordion.Panel

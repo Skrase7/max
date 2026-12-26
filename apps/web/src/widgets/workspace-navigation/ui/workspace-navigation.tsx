@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { getWorkspaceById, MOCK_WORKSPACES } from "../../../entities/workspace"
 import { Avatar } from "../../../shared/ui/avatar"
-import { BellIcon, CheckCircleIcon, MessageIcon } from "../../../shared/ui/icon"
+import { DirectMessageIcon, NotificationsIcon, TaskIcon } from "@repo/ui"
 import { Tooltip } from "../../../shared/ui/tooltip"
 import styles from "./workspace-navigation.module.scss"
 import type { WorkspaceNavigationProps } from "./workspace-navigation.types"
@@ -24,19 +24,19 @@ export function WorkspaceNavigation({ workspaceId }: WorkspaceNavigationProps) {
     {
       href: workspaceHref,
       label: "Общение",
-      icon: <MessageIcon />,
+      icon: DirectMessageIcon,
       isActive: pathname !== myWorkHref && pathname !== notificationsHref,
     },
     {
       href: myWorkHref,
       label: "Моя работа",
-      icon: <CheckCircleIcon />,
+      icon: TaskIcon,
       isActive: pathname === myWorkHref,
     },
     {
       href: notificationsHref,
       label: "Уведомления",
-      icon: <BellIcon />,
+      icon: NotificationsIcon,
       isActive: pathname === notificationsHref,
     },
   ]

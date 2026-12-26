@@ -19,14 +19,9 @@
   list-style: none;
 }
 
-.workspaceSwitcher {
-  position: relative;
-  display: grid;
-  place-items: center;
-}
-
 .workspaceButton {
   display: grid;
+  align-self: center;
   width: 40px;
   height: 40px;
   padding: 0;
@@ -43,17 +38,8 @@
 }
 
 .switcherMenu {
-  position: absolute;
-  z-index: 10;
-  top: 0;
-  left: calc(100% + var(--space-2));
-  box-sizing: border-box;
-  width: 15rem;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface);
-  color: var(--color-foreground);
+  --popover-padding: 0;
+  --popover-width: 15rem;
 }
 
 .workspaceList {
@@ -62,8 +48,7 @@
   list-style: none;
 }
 
-.workspaceLink,
-.createWorkspace {
+.workspaceLink {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -90,6 +75,12 @@
 
 .workspaceLink[data-active] {
   font-weight: 600;
+}
+
+.switcherMenu .menuFooter .createWorkspace {
+  justify-content: flex-start;
+  padding-inline: var(--space-2);
+  font-size: var(--text-xs);
 }
 
 .menuFooter {

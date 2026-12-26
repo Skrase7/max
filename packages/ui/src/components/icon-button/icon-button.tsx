@@ -19,7 +19,7 @@ export const IconButton = ({
       isLoading={isLoading}
       disabled={disabled}
       variant={variant}
-      size={size}
+      size={size === "xs" ? "s" : size}
       className={clsx(styles.iconButton, styles[size], styles[variant], className)}
       {...props}
     >
