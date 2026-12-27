@@ -2,37 +2,26 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useState } from "react"
-import { BoardIcon, ChevronRightIcon, PlusIcon } from "../../../shared/ui/icon"
+import { Accordion, AddIcon, BoardIcon, ChannelIcon, ChevronRightIcon, IconButton } from "@repo/ui"
 import type { ProjectListItemProps } from "./project-list-item.types"
 import styles from "./workspace-sidebar.module.scss"
 
-export function ProjectListItem({
-  workspaceId,
-  project,
-  defaultOpen = false,
-}: ProjectListItemProps) {
+export function ProjectListItem({ workspaceId, project }: ProjectListItemProps) {
   const pathname = usePathname()
-  const [isOpen, setIsOpen] = useState(defaultOpen)
   const projectHref = `/${workspaceId}/${project.id}`
   const boardHref = `${projectHref}/board`
-  const navigationId = `project-${project.id}-navigation`
 
   return (
-    <li className={styles.project}>
+    <Accordion.Item render={<li />} className={styles.project} value={project.id}>
       <div className={styles.projectHeader}>
-        <button
-          className={styles.projectToggle}
-          type="button"
-          aria-label={`${isOpen ? "Свернуть" : "Развернуть"} проект ${project.name}`}
-          aria-expanded={isOpen}
-          aria-controls={navigationId}
-          onClick={() => setIsOpen((currentValue) => !currentValue)}
-        >
-          <span data-open={isOpen || undefined} aria-hidden>
-            <ChevronRightIcon />
-          </span>
-        </button>
+        <Accordion.Header render={<h4 />} className={styles.projectHeading}>
+          <Accordion.Trigger
+            className={styles.projectToggle}
+            aria-label={`Разделы проекта ${project.name}`}
+          >
+            <span aria-hidden>{ChevronRightIcon}</span>
+          </Accordion.Trigger>
+        </Accordion.Header>
 
         <Link
           className={styles.projectLink}
@@ -42,19 +31,17 @@ export function ProjectListItem({
           {project.name}
         </Link>
 
-        <button
-          className={`${styles.sectionAction} ${styles.addChannel}`}
-          type="button"
+        <IconButton
+          className={styles.addChannel}
+          variant="ghost"
+          size="xs"
+          icon={AddIcon}
           aria-label={`Добавить канал в проект ${project.name}`}
-        >
-          <span className={styles.addChannelIcon} aria-hidden>
-            <PlusIcon />
-          </span>
-        </button>
+        />
       </div>
 
-      {isOpen && (
-        <ul className={styles.projectNavigation} id={navigationId}>
+      <Accordion.Panel>
+        <ul className={styles.projectNavigation}>
           <li>
             <Link
               className={styles.projectNavigationLink}
@@ -62,7 +49,7 @@ export function ProjectListItem({
               href={boardHref}
             >
               <span className={styles.navigationIcon} aria-hidden>
-                <BoardIcon />
+                {BoardIcon}
               </span>
               Канбан
             </Link>
@@ -79,7 +66,7 @@ export function ProjectListItem({
                   href={chatHref}
                 >
                   <span className={styles.navigationIcon} aria-hidden>
-                    #
+                    {ChannelIcon}
                   </span>
                   {chat.name}
                 </Link>
@@ -87,7 +74,7 @@ export function ProjectListItem({
             )
           })}
         </ul>
-      )}
-    </li>
+      </Accordion.Panel>
+    </Accordion.Item>
   )
 }
