@@ -7,8 +7,7 @@ export async function ProjectChatPage({ params }: ProjectChatPageProps) {
   return (
     <main>
       Чат {chatId} проекта {projectId} в пространстве {workspaceId}
-
-      <Chat />
+      <Chat key={chatId} chatId={chatId} />
     </main>
   )
 }

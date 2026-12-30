@@ -4,10 +4,16 @@ import { socket } from "@/shared/socket"
 
 export function SocketConnection() {
   /**
-   * При монтировании компонента открываем общее соединение.
-   * При размонтировании закрываем его.
+   * Получаем токен авторизации и передаём его при подключении.
+   * При размонтировании закрываем соединение.
    */
   useEffect(() => {
+    const token = localStorage.getItem("accessToken")
+
+    if (!token) return
+
+    socket.auth = { token }
+
     socket.connect()
 
     return () => {
