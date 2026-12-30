@@ -1,0 +1,29 @@
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  button {
+    border-radius: var(--radius-sm);
+  }
+
+  button.save {
+    background-color: var(--editor-save-background);
+    color: var(--editor-save-text);
+  }
+
+  button.cancel {
+    color: var(--editor-placeholder);
+  }
+}
+
+button.send {
+  --color-primary: var(--editor-send-background);
+  --color-primary-foreground: var(--editor-send-icon);
+
+  border-radius: var(--radius-sm);
+
+  svg {
+    transform: rotate(-45deg);
+  }
+}
