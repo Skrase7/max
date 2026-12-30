@@ -1,5 +1,6 @@
 "use client"
 
+import { AddIcon, IconButton } from "@repo/ui"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Avatar } from "../../../shared/ui/avatar"
@@ -15,9 +16,7 @@ export function DirectMessageList({ workspaceId, conversations }: DirectMessageL
         <h3 className={styles.sectionTitle} id="direct-messages-title">
           Личные сообщения
         </h3>
-        <button className={styles.sectionAction} type="button" aria-label="Начать личную переписку">
-          <span aria-hidden>+</span>
-        </button>
+        <IconButton variant="ghost" size="xs" icon={AddIcon} aria-label="Начать личную переписку" />
       </div>
 
       <ul className={styles.directMessageList}>

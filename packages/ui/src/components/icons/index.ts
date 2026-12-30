@@ -1,4 +1,5 @@
 export {
+  SettingsIcon,
   ChannelIcon,
   PrivateChannelIcon,
   DirectMessageIcon,
@@ -31,3 +32,11 @@ export {
   EyeIcon,
   EyeOffIcon,
 } from "./icons"
+
+export {
+  BoldIcon,
+  BulletListIcon,
+  OrderedListIcon,
+  InlineCodeIcon,
+  CodeBlockIcon,
+} from "./formatting-icons"

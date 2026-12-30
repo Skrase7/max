@@ -1,20 +1,15 @@
-import type { SVGProps } from "react"
-
-const svgProps = {
-  xmlns: "http://www.w3.org/2000/svg",
-  viewBox: "0 0 24 24",
-  width: "1em",
-  height: "1em",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.75,
-  strokeLinecap: "round",
-  strokeLinejoin: "round",
-  "aria-hidden": true,
-  focusable: false,
-} satisfies SVGProps<SVGSVGElement>
+import { svgProps } from "./svg-props"
 
 // Workspace
+
+export const SettingsIcon = (
+  <svg {...svgProps} viewBox="0 0 16 16" strokeWidth="1.25">
+    <g transform="translate(0 0.9)">
+      <path d="M6.9 2.15h2.2l.35 1.4c.32.13.62.3.9.52l1.39-.42 1.1 1.9-1.04 1c.03.17.05.35.05.53s-.02.36-.05.53l1.04 1-1.1 1.9-1.39-.42c-.28.22-.58.4-.9.52l-.35 1.4H6.9l-.35-1.4a4.2 4.2 0 0 1-.9-.52l-1.39.42-1.1-1.9 1.04-1a3 3 0 0 1 0-1.06l-1.04-1 1.1-1.9 1.39.42c.28-.22.58-.4.9-.52l.35-1.4Z" />
+      <circle cx="8" cy="7.08" r="1.65" />
+    </g>
+  </svg>
+)
 
 export const ChannelIcon = (
   <svg {...svgProps}>

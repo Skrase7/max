@@ -1,0 +1,90 @@
+.editor {
+  background: var(--editor-background);
+  border: 1px solid var(--editor-border);
+  border-radius: var(--radius-sm);
+  color: var(--editor-text);
+  font-family: var(--font-sans);
+  min-width: 0;
+
+  &:focus-within {
+    border-color: var(--color-ring);
+  }
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 1px 3px 2px;
+  border-bottom: 1px solid var(--editor-divider);
+
+  button[aria-pressed] {
+    color: var(--editor-icon);
+    border-radius: var(--radius-sm);
+  }
+
+  button[aria-pressed="true"] {
+    background: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  min-height: 68px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+}
+
+.input [role="textbox"] {
+  outline: none;
+  min-height: 44px;
+  max-height: 35vh;
+  overflow-y: auto;
+  padding-block: var(--space-1);
+}
+
+.input [role="textbox"] > [data-placeholder]:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--editor-placeholder);
+  pointer-events: none;
+}
+
+.compact {
+  padding: var(--space-4);
+  min-height: 128px;
+  background: var(--editor-compact-background);
+  border-radius: var(--radius-sm);
+}
+
+.compact .input {
+  margin-bottom: var(--space-3);
+}
+
+.compact [role="textbox"] {
+  font-size: var(--text-sm);
+  padding-block: 0;
+}
+
+.linkForm {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  width: min(17rem, 100%);
+}
+
+.linkActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}

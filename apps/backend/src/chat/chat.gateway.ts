@@ -9,14 +9,7 @@ import {
   WebSocketServer,
   OnGatewayInit,
 } from "@nestjs/websockets"
-import type {
-  ChatJoinResult,
-  ClientToServerEvents,
-  Message,
-  SendMessagePayload,
-  ServerToClientEvents,
-} from "@repo/types"
-import type { Socket, Server } from "socket.io"
+import type { ChatJoinResult, Message, SendMessagePayload } from "@repo/types"
 import { randomUUID } from "node:crypto"
 import { MockAuthService } from "../mock/mock-auth.service.ts"
 import type { ChatServer, ChatSocket } from "./chat.types.ts"
