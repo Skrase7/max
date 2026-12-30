@@ -4,6 +4,16 @@
   background-color: var(--color-surface);
 }
 
+@media (width <= 40rem) {
+  .communication:has([data-project-chat]) > aside {
+    display: none;
+  }
+
+  .content > [data-project-chat] {
+    padding: var(--space-3);
+  }
+}
+
 .content {
   flex: 1;
   min-width: 0;

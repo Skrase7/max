@@ -1,21 +1,29 @@
 "use client"
 
-import { Button, Input } from "@repo/ui"
+import { useEffect, useRef, useState } from "react"
+import type { FormEvent } from "react"
+import Link from "next/link"
+import { DirectMessageIcon, IconButton, Input, SendIcon } from "@repo/ui"
+import type { Message } from "@repo/types"
 import { socket } from "@/shared/socket"
-import { FormEvent, useEffect, useState } from "react"
-import { ChatProps } from "@/widgets/chat/ui/chat.types"
-import { Message } from "@repo/types"
+import type { ChatMessage, ChatProps } from "./chat.types"
+import styles from "./chat.module.scss"
+
+const timeFormat = new Intl.DateTimeFormat("ru-RU", { hour: "2-digit", minute: "2-digit" })
 
 export function Chat({ chatId }: ChatProps) {
-  const [messages, setMessages] = useState<Message[]>([])
+  const [messages, setMessages] = useState<ChatMessage[]>([])
   const [messageText, setMessageText] = useState("")
+  const [isConnected, setIsConnected] = useState(socket.connected)
+
+  const inputRef = useRef<HTMLInputElement>(null)
 
   const handleSendMessage = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
     const trimmedMessage = messageText.trim()
 
-    if (!trimmedMessage) return
+    if (!trimmedMessage || !socket.connected) return
 
     socket.emit("message:send", {
       chatId,
@@ -23,6 +31,8 @@ export function Chat({ chatId }: ChatProps) {
     })
 
     setMessageText("")
+
+    inputRef.current?.focus({ preventScroll: true })
   }
 
   /**
@@ -33,7 +43,9 @@ export function Chat({ chatId }: ChatProps) {
     const handleNewMessage = (message: Message) => {
       if (message.chatId !== chatId) return
 
-      setMessages((prev) => [...prev, message])
+      const isOwn = message.authorId === socket.id
+
+      setMessages((prev) => [...prev, { ...message, isOwn }])
     }
 
     socket.on("message:created", handleNewMessage)
@@ -50,16 +62,20 @@ export function Chat({ chatId }: ChatProps) {
   useEffect(() => {
     const handleJoinChat = () => {
       socket.emit("chat:join", chatId)
+      setIsConnected(true)
     }
+    const handleDisconnect = () => setIsConnected(false)
 
     if (socket.connected) {
       handleJoinChat()
     }
 
     socket.on("connect", handleJoinChat)
+    socket.on("disconnect", handleDisconnect)
 
     return () => {
       socket.off("connect", handleJoinChat)
+      socket.off("disconnect", handleDisconnect)
 
       if (socket.connected) {
         socket.emit("chat:leave", chatId)
@@ -68,26 +84,47 @@ export function Chat({ chatId }: ChatProps) {
   }, [chatId])
 
   return (
-    <div>
-      <ul>
+    <div className={styles.chat}>
+      <div className={styles.messages} role="log" aria-label="Сообщения" tabIndex={0}>
+        {messages.length === 0 && (
+          <div className={styles.empty}>
+            {DirectMessageIcon}
+            <p>Сообщений пока нет</p>
+          </div>
+        )}
         {messages.map((message) => (
-          <li key={message.id}>
-            <strong>{message.authorId}</strong>
+          <article key={message.id} className={styles.message} data-own={message.isOwn}>
+            <div className={styles.meta}>
+              <strong>{message.isOwn ? "Вы" : `Участник ${message.authorId.slice(0, 4)}`}</strong>
+              <time dateTime={message.createdAt}>
+                {timeFormat.format(new Date(message.createdAt))}
+              </time>
+            </div>
             <p>{message.content}</p>
-            <span>{new Date(message.createdAt).toLocaleTimeString()}</span>
-          </li>
+          </article>
         ))}
-      </ul>
-      <form onSubmit={handleSendMessage}>
+      </div>
+      <form className={styles.composer} onSubmit={handleSendMessage}>
+        {!isConnected && (
+          <p role="status" className={styles.status}>
+            Нет подключения к чату. <Link href="/auth">Войти</Link>
+          </p>
+        )}
         <Input
+          ref={inputRef}
+          aria-label="Сообщение"
           value={messageText}
           onChange={(event) => setMessageText(event.target.value)}
-          placeholder="Введите сообщение"
+          placeholder="Напишите сообщение"
+          endAdornment={
+            <IconButton
+              type="submit"
+              icon={SendIcon}
+              aria-label="Отправить сообщение"
+              disabled={!isConnected || !messageText.trim()}
+            />
+          }
         />
-
-        <Button type="submit" disabled={!messageText.trim()}>
-          Отправить
-        </Button>
       </form>
     </div>
   )

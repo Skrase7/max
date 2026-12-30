@@ -1,0 +1,102 @@
+.chat {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  font-family: var(--font-sans);
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--space-3);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: var(--space-4);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  margin: auto;
+  text-align: center;
+  color: var(--color-muted-foreground);
+  font-size: var(--text-sm);
+
+  svg {
+    box-sizing: content-box;
+    padding: var(--space-4);
+    border-radius: 50%;
+    background: var(--color-surface-muted);
+    color: var(--color-primary);
+    font-size: var(--text-xl);
+  }
+}
+
+.message {
+  flex: none;
+  align-self: flex-start;
+  max-width: min(80%, 40rem);
+  padding: var(--space-2) var(--space-4) var(--space-3);
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) var(--radius-sm);
+  background: var(--color-surface-muted);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+
+  &:first-child {
+    margin-top: auto;
+  }
+
+  &[data-own="true"] {
+    align-self: flex-end;
+    border-radius: var(--radius-lg) var(--radius-lg) var(--radius-sm) var(--radius-lg);
+    background: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--space-4);
+  margin-bottom: var(--space-1);
+  color: var(--color-muted-foreground);
+  font-size: var(--text-xs);
+
+  strong {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+}
+
+.composer {
+  --input-height: 56px;
+  --input-padding: var(--space-2);
+  --input-radius: var(--radius-lg);
+  --input-border-color: var(--color-border);
+  --input-bg: var(--color-surface-muted);
+
+  padding-top: var(--space-2);
+}
+
+.status {
+  margin-bottom: var(--space-2);
+  color: var(--color-muted-foreground);
+  font-size: var(--text-sm);
+
+  a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+}
