@@ -1,1 +1,1 @@
-export { WorkspaceSidebar } from "./ui/workspace-sidebar";
+export { WorkspaceSidebar } from "./ui/workspace-sidebar"

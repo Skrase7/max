@@ -12,6 +12,7 @@ export function useLoginForm() {
 
   const {
     register,
+    reset,
     handleSubmit,
     setError,
     formState: { errors, isSubmitting },
@@ -46,5 +47,5 @@ export function useLoginForm() {
     }
   }
 
-  return { formId, onSubmit: handleSubmit(handleLogin), register, errors, isSubmitting }
+  return { formId, onSubmit: handleSubmit(handleLogin), register, reset, errors, isSubmitting }
 }

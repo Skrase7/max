@@ -6,16 +6,16 @@ import Link from "next/link"
 import { DirectMessageIcon, IconButton, Input, SendIcon } from "@repo/ui"
 import type { Message } from "@repo/types"
 import { socket } from "@/shared/socket"
-import type { ChatMessage, ChatProps } from "./chat.types"
+import type { ChatProps } from "./chat.types"
 import styles from "./chat.module.scss"
 
 const timeFormat = new Intl.DateTimeFormat("ru-RU", { hour: "2-digit", minute: "2-digit" })
 
 export function Chat({ chatId }: ChatProps) {
-  const [messages, setMessages] = useState<ChatMessage[]>([])
+  const [currentUserId, setCurrentUserId] = useState<string | null>(null)
+  const [messages, setMessages] = useState<Message[]>([])
   const [messageText, setMessageText] = useState("")
-  const [isConnected, setIsConnected] = useState(socket.connected)
-
+  const [isJoined, setIsJoined] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
   const handleSendMessage = (event: FormEvent<HTMLFormElement>) => {
@@ -23,7 +23,7 @@ export function Chat({ chatId }: ChatProps) {
 
     const trimmedMessage = messageText.trim()
 
-    if (!trimmedMessage || !socket.connected) return
+    if (!trimmedMessage || !isJoined || !socket.connected) return
 
     socket.emit("message:send", {
       chatId,
@@ -43,9 +43,7 @@ export function Chat({ chatId }: ChatProps) {
     const handleNewMessage = (message: Message) => {
       if (message.chatId !== chatId) return
 
-      const isOwn = message.authorId === socket.id
-
-      setMessages((prev) => [...prev, { ...message, isOwn }])
+      setMessages((prev) => [...prev, message])
     }
 
     socket.on("message:created", handleNewMessage)
@@ -61,10 +59,14 @@ export function Chat({ chatId }: ChatProps) {
    */
   useEffect(() => {
     const handleJoinChat = () => {
-      socket.emit("chat:join", chatId)
-      setIsConnected(true)
+      socket.emit("chat:join", chatId, ({ userId }) => {
+        setCurrentUserId(userId)
+
+        setIsJoined(true)
+      })
     }
-    const handleDisconnect = () => setIsConnected(false)
+
+    const handleDisconnect = () => setIsJoined(false)
 
     if (socket.connected) {
       handleJoinChat()
@@ -92,20 +94,27 @@ export function Chat({ chatId }: ChatProps) {
             <p>Сообщений пока нет</p>
           </div>
         )}
-        {messages.map((message) => (
-          <article key={message.id} className={styles.message} data-own={message.isOwn}>
-            <div className={styles.meta}>
-              <strong>{message.isOwn ? "Вы" : `Участник ${message.authorId.slice(0, 4)}`}</strong>
-              <time dateTime={message.createdAt}>
-                {timeFormat.format(new Date(message.createdAt))}
-              </time>
-            </div>
-            <p>{message.content}</p>
-          </article>
-        ))}
+
+        {messages.map((message) => {
+          const isOwn = message.authorId === currentUserId
+
+          return (
+            <article key={message.id} className={styles.message} data-own={isOwn}>
+              <div className={styles.meta}>
+                <strong>{isOwn ? "Вы" : `Участник ${message.authorId.slice(0, 4)}`}</strong>
+
+                <time dateTime={message.createdAt}>
+                  {timeFormat.format(new Date(message.createdAt))}
+                </time>
+              </div>
+
+              <p>{message.content}</p>
+            </article>
+          )
+        })}
       </div>
       <form className={styles.composer} onSubmit={handleSendMessage}>
-        {!isConnected && (
+        {!isJoined && (
           <p role="status" className={styles.status}>
             Нет подключения к чату. <Link href="/auth">Войти</Link>
           </p>
@@ -121,7 +130,7 @@ export function Chat({ chatId }: ChatProps) {
               type="submit"
               icon={SendIcon}
               aria-label="Отправить сообщение"
-              disabled={!isConnected || !messageText.trim()}
+              disabled={!isJoined || !messageText.trim()}
             />
           }
         />

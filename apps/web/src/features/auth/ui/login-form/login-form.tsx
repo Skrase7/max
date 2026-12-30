@@ -4,8 +4,13 @@ import { useLoginForm } from "../../model/login-form/use-login-form"
 import styles from "./login-form.module.scss"
 import { Button, Input } from "@repo/ui"
 
+const testAccounts = [
+  { email: "user1@example.com", password: "user1" },
+  { email: "user2@example.com", password: "user2" },
+]
+
 export const LoginForm = () => {
-  const { formId, register, onSubmit, errors, isSubmitting } = useLoginForm()
+  const { formId, register, reset, onSubmit, errors, isSubmitting } = useLoginForm()
 
   return (
     <form
@@ -49,6 +54,32 @@ export const LoginForm = () => {
       <Button className={styles.submit} disabled={isSubmitting} type="submit" size="l" fullWidth>
         {isSubmitting ? "Вход..." : "Войти"}
       </Button>
+
+      {process.env.NODE_ENV === "development" && (
+        <section className={styles.testAccounts}>
+          <h3>Тестовые аккаунты</h3>
+          {testAccounts.map((account) => (
+            <div className={styles.account} key={account.email}>
+              <div>
+                <p>{account.email}</p>
+                <p className={styles.description}>
+                  Пароль <code>{account.password}</code>
+                </p>
+              </div>
+              <Button
+                type="button"
+                variant="secondary"
+                size="s"
+                aria-label={`Заполнить данные ${account.email}`}
+                disabled={isSubmitting}
+                onClick={() => reset(account)}
+              >
+                Заполнить
+              </Button>
+            </div>
+          ))}
+        </section>
+      )}
     </form>
   )
 }
