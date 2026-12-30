@@ -107,3 +107,33 @@
   --color-accent-foreground: #ffffff;
   --color-ring: #f4cef7;
 }
+
+/* Editor */
+:root,
+[data-theme="light"] {
+  --editor-background: var(--color-input);
+  --editor-border: var(--color-border);
+  --editor-divider: var(--color-border);
+  --editor-icon: var(--color-foreground);
+  --editor-text: var(--color-foreground);
+  --editor-placeholder: var(--color-muted-foreground);
+  --editor-send-background: var(--color-primary);
+  --editor-send-icon: var(--color-primary-foreground);
+  --editor-compact-background: var(--color-surface-muted);
+  --editor-save-background: var(--color-primary);
+  --editor-save-text: var(--color-primary-foreground);
+}
+
+[data-theme="dark"] {
+  --editor-background: #302a33;
+  --editor-border: #514555;
+  --editor-divider: #4a404d;
+  --editor-icon: #e6dce9;
+  --editor-text: #fbf6fc;
+  --editor-placeholder: #cbbbcd;
+  --editor-send-background: #794f83;
+  --editor-send-icon: #ffffff;
+  --editor-compact-background: #39313e;
+  --editor-save-background: #774e80;
+  --editor-save-text: var(--editor-text);
+}
